@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Request a spot at a Beyond the Hustle meetup or retreat.">
+  <title>Request your spot | Beyond the Hustle</title>
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/request.css">
+  <link rel="preload" href="assets/fonts/hedvig-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <meta name="theme-color" content="#052C46">
+</head>
+<body class="request">
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="Beyond the Hustle home"><img src="assets/wordmark-light.svg" alt="Beyond the Hustle"></a>
+    <a class="leave" href="experiences.html">Back to experiences</a>
+  </header>
+  <main>
+    <aside class="chosen" aria-live="polite">
+      <p class="chosen-kind">Request your spot</p>
+      <h1 id="chosen-date">Come alone. Leave with your people.</h1>
+      <p id="chosen-line">Takes about two minutes.</p>
+    </aside>
+    <!-- Set data-endpoint to the address that receives requests. While it is empty, nothing is sent and the last card says so. -->
+    <form id="request" data-endpoint="" novalidate>
+      <fieldset class="step">
+        <h2 tabindex="-1">Which one are you coming to?</h2>
+        <div class="picks">
+          <label class="pick pick-day"><input type="radio" name="event" value="pause-play" required><span class="pick-date">16 January</span><span><b>Pause &amp; Play</b>One day in New Delhi, ₹899</span></label>
+          <label class="pick pick-retreat"><input type="radio" name="event" value="by-the-ganga"><span class="pick-date">20–21 February</span><span><b>By the Ganga</b>A weekend in Rishikesh, from ₹12,000</span></label>
+        </div>
+      </fieldset>
+      <fieldset class="step">
+        <h2 tabindex="-1">Tell us who you are</h2>
+        <label>Full name<input id="name" name="name" autocomplete="name" required></label>
+        <label>Email<input id="email" name="email" type="email" autocomplete="email" required></label>
+        <label>WhatsApp number, with country code<input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="+91" pattern="\+?[0-9 \(\)\-]{8,20}" title="Enter a phone number with its country code, for example +91 98765 43210" required></label>
+        <label>What do you do?<input id="work" name="work" placeholder="Freelance designer, founder of a skincare brand…" required></label>
+      </fieldset>
+      <fieldset class="step">
+        <h2 tabindex="-1" id="plans-title">A little about your weekend</h2>
+        <label><span id="city-label">Where are you travelling from?</span><input id="city" name="city" autocomplete="address-level2" list="cities" required></label>
+        <datalist id="cities"><option>Delhi<option>Noida<option>Ghaziabad<option>Gurugram<option>Faridabad</datalist>
+        <div class="retreat-only" role="radiogroup" aria-labelledby="room-label">
+          <p id="room-label">Which room would you like?</p>
+          <div class="rooms">
+            <label><input type="radio" name="room" value="Shared room" required><span><b>Shared</b>₹12,000</span></label>
+            <label><input type="radio" name="room" value="Private room"><span><b>Private</b>₹14,000</span></label>
+          </div>
+        </div>
+        <label class="retreat-only">Any allergies or dietary needs? (optional)<input id="diet" name="diet"></label>
+        <label>What are you hoping to get from it?<textarea id="goal" name="goal" rows="3" required></textarea></label>
+      </fieldset>
+      <fieldset class="step">
+        <h2 tabindex="-1">Last bit</h2>
+        <label>What’s something you’re working on or thinking through? (optional)<textarea id="project" name="project" rows="3"></textarea></label>
+        <label>How did you hear about us? (optional)<select id="heard" name="heard"><option value="">Choose one<option>Instagram<option>WhatsApp<option>LinkedIn<option>Friend or colleague<option>Vasishta<option>Seema<option>Other</select></label>
+        <label class="agree"><input type="checkbox" id="consent" name="consent" value="Yes" required><span id="consent-text"></span></label>
+        <p class="trap" aria-hidden="true"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label></p>
+      </fieldset>
+      <section class="step done" id="done">
+        <h2 tabindex="-1" id="done-title"></h2>
+        <p id="done-text"></p>
+        <a class="button" id="done-link" target="_blank" rel="noopener noreferrer" hidden>Send it to Seema on WhatsApp</a>
+        <a class="link" href="index.html">Back to the homepage</a>
+      </section>
+      <div class="controls">
+        <button type="button" class="link" id="back">Back</button>
+        <p id="progress" role="status"></p>
+        <button type="submit" class="button" id="next">Next</button>
+      </div>
+      <noscript><p class="need-js">This form needs JavaScript. You can <a href="https://wa.me/918826134311">message Seema on WhatsApp</a> instead.</p></noscript>
+    </form>
+  </main>
+  <script src="assets/request.js"></script>
+</body>
+</html>

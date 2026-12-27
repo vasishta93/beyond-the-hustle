@@ -12,8 +12,8 @@
 <body>
   <header class="topbar">
     <a class="brand" href="index.html" aria-label="Beyond the Hustle home"><img src="assets/wordmark-light.svg" alt="Beyond the Hustle"></a>
-    <nav aria-label="Main navigation"><a href="about.html">Our story</a><a href="experiences.html">Experiences</a><a href="about.html#hosts">Hosts</a><a href="faq.html">FAQs</a><a href="{{INTEREST_FORM_URL}}?src=event-nav" target="_blank" rel="noopener noreferrer">Request your spot</a></nav>
-    <details class="mobile-menu"><summary>Menu</summary><div class="mobile-menu-panel"><a href="index.html">Home</a><a href="about.html">Our story</a><a href="experiences.html">Experiences</a><a href="about.html#hosts">Hosts</a><a href="faq.html">FAQs</a><a href="{{INTEREST_FORM_URL}}?src=event-nav" target="_blank" rel="noopener noreferrer">Request your spot</a></div></details>
+    <nav aria-label="Main navigation"><a href="about.html">Our story</a><a href="experiences.html">Experiences</a><a href="about.html#hosts">Hosts</a><a href="faq.html">FAQs</a><a href="request.html?src=event-nav#{{EVENT_ID}}">Request your spot</a></nav>
+    <details class="mobile-menu"><summary>Menu</summary><div class="mobile-menu-panel"><a href="index.html">Home</a><a href="about.html">Our story</a><a href="experiences.html">Experiences</a><a href="about.html#hosts">Hosts</a><a href="faq.html">FAQs</a><a href="request.html?src=event-nav#{{EVENT_ID}}">Request your spot</a></div></details>
   </header>
   <main id="top">
     <section class="page-hero photo-hero">
@@ -21,7 +21,7 @@
       <h1>{{EXPERIENCE_NAME}}</h1>
       <p>{{HERO_DESCRIPTION}}</p>
       <p class="hero-facts">{{DATE_RANGE}}, {{GROUP_SIZE}}, from {{STARTING_PRICE}} per person</p>
-      <div class="actions"><a class="button light" href="{{INTEREST_FORM_URL}}?src=event-hero" target="_blank" rel="noopener noreferrer">Request your spot</a><a class="link" href="#agenda">See the plan</a></div>
+      <div class="actions"><a class="button light" href="request.html?src=event-hero#{{EVENT_ID}}">Request your spot</a><a class="link" href="#agenda">See the plan</a></div>
       <p class="hero-note">{{HERO_CTA_NOTE}}</p>
     </section>
     <section class="section duo" id="about">
@@ -72,7 +72,7 @@
       </div>
     </section>
     <section class="section duo" id="booking">
-      <div><h2>{{BOOKING_HEADING}}</h2><p>{{BOOKING_PROCESS}}</p><a class="button" href="{{INTEREST_FORM_URL}}?src=event-booking" target="_blank" rel="noopener noreferrer">Request your spot</a></div>
+      <div><h2>{{BOOKING_HEADING}}</h2><p>{{BOOKING_PROCESS}}</p><a class="button" href="request.html?src=event-booking#{{EVENT_ID}}">Request your spot</a></div>
       <div class="rows"><div><h3>{{REFUND_RULE_1_TITLE}}</h3><p>{{REFUND_RULE_1_DETAILS}}</p></div><div><h3>{{REFUND_RULE_2_TITLE}}</h3><p>{{REFUND_RULE_2_DETAILS}}</p></div><div><h3>{{REFUND_RULE_3_TITLE}}</h3><p>{{REFUND_RULE_3_DETAILS}}</p></div></div>
     </section>
     <!-- Add or remove details blocks to fit this experience. Do not publish unconfirmed details as facts. -->
@@ -89,7 +89,7 @@
   <footer class="footer" id="contact">
     <h2>{{CLOSING_CTA_LINE}}</h2>
     <p>{{LOCATION}}, {{DATE_RANGE}}.</p>
-    <div class="actions"><a class="button" href="{{INTEREST_FORM_URL}}?src=event-final" target="_blank" rel="noopener noreferrer">Request your spot</a><a class="link" href="https://wa.me/{{WHATSAPP_NUMBER}}" target="_blank" rel="noopener noreferrer">{{WHATSAPP_LINK_LABEL}}</a></div>
+    <div class="actions"><a class="button" href="request.html?src=event-final#{{EVENT_ID}}">Request your spot</a><a class="link" href="https://wa.me/{{WHATSAPP_NUMBER}}" target="_blank" rel="noopener noreferrer">{{WHATSAPP_LINK_LABEL}}</a></div>
     <div class="footer-meta"><a href="index.html"><img src="assets/wordmark-ink.svg" alt="Beyond the Hustle"></a><a href="about.html">Our story</a><a href="faq.html">FAQs</a><span>Curated in Delhi NCR</span></div>
   </footer>
 </body>

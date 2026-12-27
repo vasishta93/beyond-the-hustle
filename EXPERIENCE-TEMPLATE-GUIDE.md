@@ -10,7 +10,7 @@
 4. Keep only the sections that fit the experience. The agenda supports a two-column/two-day layout; for a different format, reshape the agenda cards but retain the existing class names where possible so the styles carry over.
 5. Add or remove schedule rows, host cards, price options and FAQ `<details>` blocks as needed.
 6. Use only confirmed logistics, accessibility, food, safety, refund and payment information. If a detail is unresolved, remove the claim or state clearly that it is being confirmed.
-7. Set `{{INTEREST_FORM_URL}}` to the correct form URL. The page appends tracking parameters such as `?src=event-hero`; if your form URL already has query parameters, change those links to use `&src=`.
+7. Set `{{EVENT_ID}}` to a short id such as `jaipur`, then add the event with the same id to `request.html` (the first card) and to the `events` list in `assets/request.js`.
 8. Add the experience to the event sections and the “Next up” strip on `index.html`, and to the comparison on `experiences.html`.
 
 ## Main placeholders
@@ -18,7 +18,7 @@
 - Identity: `EXPERIENCE_NAME`, `SHORT_DESCRIPTION`, `LOCATION`, `DATE_RANGE`, `GROUP_SIZE`, `DURATION`
 - Hero: `HERO_IMAGE_PATH`, `HERO_IMAGE_ALT_TEXT`, `HERO_DESCRIPTION`, `STARTING_PRICE`, `HERO_CTA_NOTE`
 - Content: intro, included items, day-by-day schedule, host names/roles/bios/photos, stay details and prices
-- Booking: interest form URL, booking process, refund terms, FAQ questions and answers
+- Booking: event id, booking process, refund terms, FAQ questions and answers
 - Contact: WhatsApp number and label, closing CTA line, home page URL
 
 The template deliberately uses visible placeholder tokens so missing event details are easy to catch during editing.

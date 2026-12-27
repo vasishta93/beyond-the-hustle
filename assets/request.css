@@ -1,0 +1,59 @@
+/* Request form: one question card at a time, stacked like the homepage */
+.request{background:#052C46 url(scene-night.svg) center bottom/cover no-repeat fixed;color:#fff}
+.leave{text-decoration:underline;text-underline-offset:6px;padding:12px 0;font-size:16px}
+.request main{display:grid;grid-template-columns:.85fr 1.15fr;min-height:100vh;min-height:100svh}
+.chosen{padding:clamp(120px,19vh,190px) 40px 40px var(--gutter)}
+.chosen p{margin:0;font-size:19px;max-width:22em}
+.chosen h1{font-size:clamp(44px,5.4vw,84px);line-height:1;letter-spacing:-.035em;margin:12px 0 20px;text-wrap:balance}
+#request{position:relative;overflow:hidden;overflow:clip;margin-top:88px;color:var(--ink)}
+.step{position:absolute;inset:0;margin:0;border:0;min-width:0;padding:clamp(32px,5vh,60px) clamp(24px,4.5vw,72px) 120px;overflow-y:auto;background:var(--paper);border-radius:28px 0 0;transition:transform .55s cubic-bezier(.3,.7,.2,1),filter .55s,visibility .55s;transform:translateY(105%);visibility:hidden}
+.step.now{transform:none;visibility:visible}
+.step.past{transform:scale(.94);filter:brightness(.6);visibility:hidden}
+.step h2{font-size:clamp(32px,3.4vw,50px);margin-bottom:28px;outline:none}
+.step label:not(.pick,.agree,.rooms label),.step [role=radiogroup]{display:block;margin:0 0 20px;max-width:560px;font-weight:700}
+.step input:not([type=radio],[type=checkbox]),.step textarea,.step select{display:block;width:100%;margin-top:8px;min-height:52px;padding:12px 14px;border:1px solid #7D94A2;border-radius:0;background:#fff;color:var(--ink);font:400 17px/1.4 var(--sans)}
+.step textarea{resize:vertical}
+.step :is(input,textarea,select):focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.step ::placeholder{color:#5E7482}
+.step .bad{border-color:#B3261E;border-width:2px}
+.error{display:block;margin-top:6px;color:#B3261E;font-weight:400;font-size:16px}
+.picks{display:grid;gap:16px;max-width:640px}
+.pick{position:relative;display:block;padding:26px 28px;cursor:pointer;border-radius:20px;overflow:hidden;font-size:18px}
+.pick input,.rooms input{position:absolute;opacity:0;width:1px;height:1px}
+.pick b{display:block;font:400 26px/1.3 var(--serif)}
+.pick-date{display:block;font:400 clamp(40px,4.4vw,64px)/1.05 var(--serif);letter-spacing:-.035em;margin-bottom:10px}
+.pick-day{background:var(--orange);color:var(--deep)}
+.pick-retreat{background:linear-gradient(90deg,#052C46F2 30%,#052C4666),url(ganga-morning.svg) 80% 45%/cover;color:#fff}
+.pick:has(:checked),.rooms label:has(:checked){outline:4px solid var(--ink);outline-offset:4px}
+.pick:has(:focus-visible),.rooms label:has(:focus-visible){outline:4px solid var(--orange);outline-offset:4px}
+#room-label{margin:0 0 8px}
+.rooms{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.rooms label{position:relative;padding:14px 18px;background:var(--soft);cursor:pointer;font-weight:400;border-radius:12px}
+.rooms label:has(:checked){background:var(--ink);color:#fff;outline-width:0}
+.rooms b{display:block;font:400 23px/1.3 var(--serif)}
+.agree{display:grid;grid-template-columns:26px 1fr;gap:14px;max-width:560px;cursor:pointer}
+.agree input{width:24px;height:24px;margin:2px 0 0;accent-color:var(--ink)}
+.agree .error{grid-column:2}
+.trap{position:absolute;left:-9999px}
+.done p{font-size:19px;max-width:30em;margin:0 0 28px}
+.done .link{margin-left:22px}
+.controls{position:absolute;inset:auto 0 0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:16px clamp(24px,4.5vw,72px);background:var(--paper);border-top:1px solid var(--line)}
+.controls p{margin:0}
+.controls button{border:0;cursor:pointer;font-family:inherit}
+.controls .link{background:none;padding:0}
+.controls button:disabled{opacity:.6;cursor:default}
+[hidden]{display:none!important}
+.need-js{position:relative;z-index:3;padding:40px;background:var(--paper)}
+.need-js a{text-decoration:underline}
+@media(max-width:850px){
+.request main{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+.chosen{padding:86px var(--gutter) 20px}
+.chosen-kind{display:none}
+.chosen h1{font-size:34px;margin:0 0 4px}
+.chosen p{font-size:16px}
+#request{margin-top:0;min-height:560px}
+.step{border-radius:28px 28px 0 0;padding:28px var(--gutter) 110px}
+.controls{padding-inline:var(--gutter)}
+.done .link{margin-left:0}
+}
+@media(prefers-reduced-motion:reduce){.step{transition:none}}
