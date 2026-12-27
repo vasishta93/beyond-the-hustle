@@ -1,0 +1,96 @@
+/* Homepage only. Shared navigation, footer base and colours come from org.css. */
+.home{--deep:#042A43;--soft:#E9EEF0;font-size:17px;line-height:1.55}
+.home h2{font-size:clamp(38px,5.2vw,76px);line-height:.98;letter-spacing:-.045em;margin:0;text-wrap:balance}
+.home h3{letter-spacing:-.035em;line-height:1.1;margin:0}
+.home p{text-wrap:pretty}
+.home a:focus-visible,.home summary:focus-visible{outline:3px solid var(--orange);outline-offset:4px}
+.home-footer a:focus-visible{outline-color:var(--deep)}
+.home .mobile-menu summary{font-size:13px;padding:14px 0 14px 14px}
+.home .mobile-menu-panel a{font-size:13px}
+.home-button{display:inline-flex;align-items:center;min-height:52px;padding:12px 24px;background:var(--ink);color:#fff;font-size:16px;font-weight:700}
+.home-button:hover{background:var(--deep)}
+.home-button.light{background:var(--paper);color:var(--ink)}
+.home-button.light:hover{background:#fff}
+.home-link{display:inline-flex;align-items:center;min-height:44px;font-weight:700;font-size:16px;text-decoration:underline;text-decoration-color:var(--orange);text-decoration-thickness:2px;text-underline-offset:6px}
+.home-section{padding:clamp(72px,9vw,136px) var(--gutter)}
+
+/* Hero: the headline's middle line and the second photo both step out of line */
+.invite{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.9fr);gap:clamp(32px,5vw,80px);align-items:center;padding:clamp(48px,6vw,88px) var(--gutter) clamp(64px,8vw,112px)}
+.invite h1{font-size:clamp(56px,8.1vw,128px);line-height:.92;letter-spacing:-.045em;margin:0 0 32px}
+.invite h1 span{display:block}
+.invite h1 .step{margin-left:1.05em}
+.invite-copy>p{font-size:clamp(18px,1.55vw,22px);line-height:1.45;max-width:30em;margin:0 0 32px}
+.invite-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px}
+.invite-photos{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,1.4vw,22px);align-items:start}
+.invite-photos figure{margin:0}
+.invite-photos img{display:block;width:100%;height:auto}
+.invite-photos figcaption{font-size:15px;padding-top:10px}
+.invite-photos .photo-s{margin-top:clamp(56px,8vw,128px)}
+
+.why{border-top:1px solid var(--line);display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(28px,7vw,110px)}
+.why-body p{max-width:36em;margin:0 0 20px}
+.why-body .why-lead{font:clamp(27px,3vw,44px)/1.18 var(--serif);letter-spacing:-.03em;margin-bottom:28px;max-width:20em}
+
+.care{background:var(--soft)}
+.care-list{list-style:none;margin:clamp(36px,5vw,68px) 0 0;padding:0}
+.care-list li{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(28px,7vw,110px);padding:26px 0;border-top:1px solid var(--line)}
+.care-list h3{font-size:clamp(23px,2.2vw,32px)}
+.care-list p{margin:0;max-width:36em}
+
+.explore{background:var(--ink);color:var(--paper)}
+.explore-head{display:flex;justify-content:space-between;align-items:end;gap:32px;margin-bottom:clamp(36px,5vw,64px)}
+.explore-head p{max-width:22em;margin:0}
+.compare{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(5,auto);gap:0 clamp(28px,5vw,76px)}
+.compare article{display:grid;grid-template-rows:subgrid;grid-row:span 5;justify-items:start}
+.compare article>img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover}
+.compare h3{font-size:clamp(32px,3.6vw,52px);letter-spacing:-.05em;margin:26px 0 10px}
+.compare-intro{font-size:18px;margin:0 0 24px;max-width:28em}
+.compare dl{margin:0 0 30px;width:100%;border-bottom:1px solid #335E77}
+.compare dl div{display:grid;grid-template-columns:84px 1fr;gap:16px;padding:13px 0;border-top:1px solid #335E77}
+.compare dt{color:#B8C6CC}
+.compare dd{margin:0}
+.explore-more{margin:clamp(40px,5vw,64px) 0 0}
+.explore-more a{text-decoration:underline;text-underline-offset:5px;font-weight:700;display:inline-block;padding:10px 0}
+
+.host-row{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,76px);margin-top:clamp(36px,5vw,68px)}
+.host-row img{display:block;width:100%;aspect-ratio:1;object-fit:cover;object-position:50% 12%}
+.host-row h3{font-size:clamp(25px,2.4vw,34px);margin:22px 0 10px}
+.host-row p{margin:0;max-width:34em}
+.home-partners{display:flex;flex-wrap:wrap;align-items:center;gap:24px 56px;margin-top:clamp(48px,6vw,84px);padding-top:28px;border-top:1px solid var(--line)}
+.home-partners p{margin:0;font-weight:700}
+.home-partners div{display:flex;align-items:center;gap:16px;font-size:15px}
+.home-partners img{width:96px;height:72px;object-fit:contain}
+
+.words{background:var(--soft);display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(28px,7vw,110px)}
+.words-list figure{margin:0 0 32px;padding:0 0 32px;border-bottom:1px solid var(--line)}
+.words-list figure:last-child{border:0;margin:0;padding:0}
+.words-list blockquote{font:clamp(20px,1.7vw,24px)/1.4 var(--serif);letter-spacing:-.01em;margin:0;max-width:34em}
+.words-list .words-main blockquote{font-size:clamp(27px,3vw,42px);line-height:1.2;letter-spacing:-.03em}
+.words-list figcaption{margin-top:18px;font-size:15px;color:#4A606E}
+.words-list figcaption b{display:block;font-size:17px;color:var(--ink)}
+
+.home-footer{color:var(--deep);padding-top:clamp(64px,8vw,112px)}
+.home-footer h2{max-width:11em}
+.home-footer>p{font-size:clamp(20px,1.8vw,24px);line-height:1.4;max-width:28em;margin:26px 0 30px}
+.home-footer .home-link{text-decoration-color:currentColor}
+.home-footer .home-button{margin:0}
+.home-footer .footer-meta{margin-top:clamp(56px,7vw,96px);align-items:center;font-size:15px;text-transform:none;letter-spacing:0}
+.home-footer .footer-meta a{padding:10px 0}
+
+@media(max-width:850px){
+.invite,.why,.words{grid-template-columns:1fr}
+.invite-photos{max-width:560px}
+.explore-head{display:block}.explore-head p{margin-top:18px}
+}
+@media(max-width:620px){
+.home h2{margin-top:0;font-size:clamp(38px,11.5vw,56px)}
+.invite{padding-top:40px;gap:40px}
+.invite h1{font-size:clamp(48px,15.6vw,92px);margin-bottom:24px}
+.invite-photos .photo-s{margin-top:44px}
+.care-list li{grid-template-columns:1fr;gap:8px;padding:22px 0}
+.compare{grid-template-columns:1fr;grid-template-rows:none;gap:60px}
+.compare article{grid-row:auto;grid-template-rows:none}
+.host-row{grid-template-columns:1fr;gap:44px}
+.home-partners{gap:20px}.home-partners p{width:100%}
+.home-footer .footer-meta{gap:4px 24px}
+}
