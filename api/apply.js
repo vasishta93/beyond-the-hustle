@@ -9,7 +9,7 @@ async function backUp(record) {
     await put(`applications/${record.requestId}.json`, JSON.stringify(record), { access: 'private', contentType: 'application/json', addRandomSuffix: false, allowOverwrite: false, abortSignal: AbortSignal.timeout(8000) });
   } catch (error) {
     // A retry finds its own earlier backup, which is fine.
-    if (error.name !== 'BlobAlreadyExistsError') console.error('Request backup failed:', error.name);
+    if (!/already exists/i.test(error.message)) console.error('Request backup failed:', error.constructor.name);
   }
 }
 
@@ -22,8 +22,14 @@ async function sendEmail(kind, requestId, email) {
       headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, 'Content-Type': 'application/json', 'Idempotency-Key': `application-${kind}/${requestId}` },
       body: JSON.stringify({ from: process.env.RETREAT_FROM_EMAIL, ...email })
     });
-    if (!reply.ok) console.error(`Email provider refused the ${kind}:`, reply.status);
-    return reply.ok;
+    if (!reply.ok) {
+      console.error(`Email provider refused the ${kind}:`, reply.status);
+      return false;
+    }
+    // Accepted is not delivered. The ID finds this email in Resend's own log.
+    const { id } = await reply.json().catch(() => ({}));
+    console.log(`Email provider accepted the ${kind}:`, id);
+    return true;
   } catch {
     console.error(`Sending the ${kind} failed`);
     return false;

@@ -16,7 +16,7 @@ beforeEach(() => {
   process.env.RESEND_API_KEY = 'test';
   process.env.RETREAT_FROM_EMAIL = 'test@example.com';
 });
-console.error = () => {};
+console.error = console.log = () => {};
 globalThis.fetch = async (url, options = {}) => {
   url = String(url);
   if (url.includes('oauth2.googleapis.com')) return Response.json({ access_token: 'test' });
