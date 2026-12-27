@@ -1,26 +1,14 @@
-# Beyond the Hustle website
+# Beyond the Hustle — Content brain
 
-A responsive, static website for Beyond the Hustle, an organization curating experiences for founders, freelancers and creators.
+This branch holds the organization’s content and source information.
 
-## Pages
+- [Brand and origin](content/brand/overview.md)
+- [Hosts and partners](content/people/hosts-and-partners.md)
+- [Pause & Play](content/experiences/pause-and-play.md)
+- [Rishikesh](content/experiences/rishikesh.md)
+- [Editorial decisions and workflow](content/decisions/editorial-rules.md)
+- [Website copy snapshots](content/website-copy/)
 
-- `index.html` — organization homepage, hosts, partner logos, testimonials and featured experience
-- `experiences.html` — upcoming experience calendar
-- `experience-pause-play.html` — Pause & Play in New Delhi, 16 January 2027
-- `experience-rishikesh.html` — Beyond the Hustle by the Ganga, 20–21 February 2027
-- `about.html` — the story, approach and hosts
-- `faq.html` — organization-wide FAQs
-- `experience-template.html` — reusable detail-page template
-- `EXPERIENCE-TEMPLATE-GUIDE.md` — instructions for using the template
+Website implementation lives on the `website` branch. HTML and assets inherited here are a baseline snapshot; make future implementation changes on `website`. Update event documents first when details change, then sync the relevant copy to the website branch.
 
-## Run locally
-
-From the project folder, start any static file server, for example:
-
-```sh
-python3 -m http.server 8000
-```
-
-Then open `http://localhost:8000`.
-
-The site uses plain HTML, CSS and local assets; there is no build step.
+Keep confirmed details, proposed copy and pending decisions clearly identified. This repository is public; store public-facing content here, not participant responses, payment records or credentials.
