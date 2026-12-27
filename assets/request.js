@@ -4,8 +4,8 @@
     'pause-play': {
       date: '16 January', line: 'Pause & Play, New Delhi. ₹899 per person.', name: 'Pause & Play, 16 January 2027',
       title: 'A little about you', city: 'Where are you based?',
-      consent: 'I understand this is a request, not a confirmed booking. I’ll get the payment details on WhatsApp, and my spot is held only after my payment is received.',
-      after: 'We’ll send you the payment details on WhatsApp. Your spot is confirmed once we’ve received your payment and sent you a confirmation.'
+      consent: 'I understand this is a request, not a confirmed booking. If I’m selected, I’ll get the payment details on WhatsApp. My spot is held only after my payment is received.',
+      after: 'If you’re selected, we’ll send you the payment details on WhatsApp. Your spot is confirmed once we’ve received your payment and sent you a confirmation.'
     },
     'by-the-ganga': {
       date: '20–21 February', line: 'By the Ganga, Rishikesh. From ₹12,000 per person.', name: 'By the Ganga, 20–21 February 2027',
