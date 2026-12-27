@@ -23,4 +23,4 @@ python3 -m http.server 8000
 
 Then open `http://localhost:8000`.
 
-The site uses plain HTML, CSS and local assets; there is no build step.
+The site uses plain HTML, CSS and local assets; there is no build step. Shared styles are in `assets/site.css`; the homepage scroll story is in `assets/home.css` and `assets/home.js`.

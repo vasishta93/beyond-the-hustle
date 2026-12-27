@@ -1,6 +1,6 @@
 # Beyond the Hustle experience page template
 
-`experience-template.html` is the reusable, single-file page template. Duplicate it for each new experience and replace every `{{PLACEHOLDER}}` token with the event's confirmed details. The visual system and responsive layout are already included, so each page stays consistent with the main site.
+`experience-template.html` is the reusable page template. Duplicate it for each new experience and replace every `{{PLACEHOLDER}}` token with the event's confirmed details. The visual system and responsive layout come from `assets/site.css`, so each page stays consistent with the main site.
 
 ## Before publishing
 
@@ -11,12 +11,12 @@
 5. Add or remove schedule rows, host cards, price options and FAQ `<details>` blocks as needed.
 6. Use only confirmed logistics, accessibility, food, safety, refund and payment information. If a detail is unresolved, remove the claim or state clearly that it is being confirmed.
 7. Set `{{INTEREST_FORM_URL}}` to the correct form URL. The page appends tracking parameters such as `?src=event-hero`; if your form URL already has query parameters, change those links to use `&src=`.
-8. Update the home page experience card to point to the new file.
+8. Add the experience to the comparison on both `index.html` and `experiences.html`.
 
 ## Main placeholders
 
 - Identity: `EXPERIENCE_NAME`, `SHORT_DESCRIPTION`, `LOCATION`, `DATE_RANGE`, `GROUP_SIZE`, `DURATION`
-- Hero: `HERO_IMAGE_PATH`, `HERO_IMAGE_ALT_TEXT`, `HERO_EYEBROW`, title lines, `HERO_DESCRIPTION`, `STARTING_PRICE`, `HERO_CTA_NOTE`
+- Hero: `HERO_IMAGE_PATH`, `HERO_IMAGE_ALT_TEXT`, `HERO_DESCRIPTION`, `STARTING_PRICE`, `HERO_CTA_NOTE`
 - Content: intro, included items, day-by-day schedule, host names/roles/bios/photos, stay details and prices
 - Booking: interest form URL, booking process, refund terms, FAQ questions and answers
 - Contact: WhatsApp number and label, closing CTA line, home page URL
