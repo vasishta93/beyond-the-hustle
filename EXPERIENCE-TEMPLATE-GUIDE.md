@@ -10,7 +10,7 @@
 4. Keep only the sections that fit the experience. The agenda supports a two-column/two-day layout; for a different format, reshape the agenda cards but retain the existing class names where possible so the styles carry over.
 5. Add or remove schedule rows, host cards, price options and FAQ `<details>` blocks as needed.
 6. Use only confirmed logistics, accessibility, food, safety, refund and payment information. If a detail is unresolved, remove the claim or state clearly that it is being confirmed.
-7. Set `{{EVENT_ID}}` to a short id such as `jaipur`, then add the event with the same id to `request.html` (the first card) and to the `events` list in `assets/request.js`.
+7. Set `{{EVENT_ID}}` to a short id such as `jaipur`, then add the event with the same id to `request.html` (the first card) to the `events` list in `assets/request.js`, and to `lib/events.js`, which holds its name in the sheet and its receipt email. `npm test` fails if the page and the server don’t match.
 8. Add the experience to the event sections and the “Next up” strip on `index.html`, and to the comparison on `experiences.html`.
 
 ## Main placeholders

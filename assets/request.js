@@ -16,6 +16,8 @@
   const form = $('request');
   const steps = [...form.querySelectorAll('.step')];
   const last = steps.length - 2;
+  // One ID per visit, so trying again can never create a second request.
+  const requestId = crypto.randomUUID();
   let at = 0;
 
   const choose = () => {
@@ -45,6 +47,8 @@
     $('next').textContent = at === last ? 'Send my request' : 'Next';
     $('progress').textContent = `${at + 1} of ${last + 1}`;
     steps[at].scrollTop = 0;
+    // On short screens the page itself scrolls, so bring the new card's heading back into view.
+    if (focus) scrollTo(0, 0);
     if (focus) steps[at].querySelector('h2').focus({ preventScroll: true });
   };
 
@@ -81,12 +85,14 @@
     return !bad.length;
   };
 
-  const finish = (title, text, data) => {
+  const finish = (title, text, data, retry = false) => {
     $('done-title').textContent = title;
     $('done-text').textContent = text;
     $('done-link').hidden = !data;
+    $('done-link').className = retry ? 'link' : 'button';
+    $('retry').hidden = !retry;
     if (data) {
-      const lines = [`Hi Seema, I’d like to request a spot.`, `Experience: ${data.event}`, `Name: ${data.name}`, `Email: ${data.email}`, `What I do: ${data.work}`, `City: ${data.city}`];
+      const lines = [`Hi Seema, I’d like to request a spot.`, `Experience: ${events[data.event].name}`, `Name: ${data.name}`, `Email: ${data.email}`, `What I do: ${data.work}`, `City: ${data.city}`];
       if (data.room) lines.push(`Room: ${data.room}`);
       if (data.diet) lines.push(`Dietary needs: ${data.diet}`);
       lines.push(`Hoping for: ${data.goal}`);
@@ -98,24 +104,26 @@
 
   const send = async () => {
     const data = Object.fromEntries(new FormData(form));
-    if (data.website) return;
-    delete data.website;
-    data.event = events[data.event].name;
-    data.src = new URLSearchParams(location.search).get('src') || '';
+    data.requestId = requestId;
+    data.src = (new URLSearchParams(location.search).get('src') || '').slice(0, 50);
     if (!form.dataset.endpoint) {
-      finish('Your request hasn’t been sent yet', 'This form isn’t connected yet, so nothing was saved. You can send the same details to Seema on WhatsApp instead.', data);
+      finish('This is a preview', 'Nothing was sent or saved. On the real site, your request would now be with Seema and Vasishta.', data);
       return;
     }
     $('next').disabled = true;
     $('next').textContent = 'Sending…';
+    $('retry').disabled = true;
+    $('retry').textContent = 'Sending…';
     try {
-      const reply = await fetch(form.dataset.endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
+      const reply = await fetch(form.dataset.endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data), signal: AbortSignal.timeout(50000) });
       if (!reply.ok) throw new Error(reply.status);
       finish('We’ve got your request', 'Keep an eye on your email and WhatsApp for the next step. Your spot isn’t confirmed until you hear from us.');
     } catch {
-      finish('Your request didn’t go through', 'Something went wrong on our side. You can send the same details to Seema on WhatsApp instead.', data);
+      finish('Your request didn’t go through', 'We couldn’t confirm that your request was saved. Everything you wrote is still here, so you can try again, or send the same details to Seema on WhatsApp.', data, true);
     }
     $('next').disabled = false;
+    $('retry').disabled = false;
+    $('retry').textContent = 'Try again';
   };
 
   form.addEventListener('change', e => { if (e.target.name === 'event') { choose(); clear(steps[0]); } });
@@ -128,6 +136,7 @@
     if (!check(steps[at])) return;
     if (at < last) show(at + 1); else send();
   });
+  $('retry').addEventListener('click', send);
   $('back').addEventListener('click', () => show(at - 1));
 
   // Links from an event page arrive with that event already chosen.

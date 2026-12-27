@@ -1,6 +1,6 @@
 /* Request form: one question card at a time, stacked like the homepage */
 .request{background:#073D60;color:#fff}
-.leave{text-decoration:underline;text-underline-offset:6px;padding:12px 0;font-size:16px}
+.leave{text-decoration:underline;text-underline-offset:6px;white-space:nowrap;padding:12px 0;font-size:16px}
 .request main{display:grid;grid-template-columns:.85fr 1.15fr;min-height:100vh;min-height:100svh}
 .chosen{padding:clamp(120px,19vh,190px) 40px 40px var(--gutter)}
 .chosen p{margin:0;font-size:19px;max-width:22em}
@@ -39,9 +39,9 @@
 .done .link{margin-left:22px}
 .controls{position:absolute;inset:auto 0 0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:16px clamp(24px,4.5vw,72px);background:var(--paper);border-top:1px solid var(--line)}
 .controls p{margin:0}
-.controls button{border:0;cursor:pointer;font-family:inherit}
+.controls button,.done button{border:0;cursor:pointer;font-family:inherit}
 .controls .link{background:none;padding:0}
-.controls button:disabled{opacity:.6;cursor:default}
+.controls button:disabled,.done button:disabled{opacity:.6;cursor:default}
 [hidden]{display:none!important}
 .need-js{position:relative;z-index:3;padding:40px;background:var(--paper)}
 .need-js a{text-decoration:underline}
@@ -54,6 +54,7 @@
 #request{margin-top:0;min-height:560px}
 .step{border-radius:28px 28px 0 0;padding:28px var(--gutter) 110px}
 .controls{padding-inline:var(--gutter)}
-.done .link{margin-left:0}
+.done .link{display:table;margin:10px 0 0}
 }
+@media(max-width:350px){.request .topbar .brand img{width:128px}.leave{font-size:14px}}
 @media(prefers-reduced-motion:reduce){.step{transition:none}}
