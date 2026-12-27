@@ -1,5 +1,5 @@
 /* Request form: one question card at a time, stacked like the homepage */
-.request{background:#052C46 url(scene-night.svg) center bottom/cover no-repeat fixed;color:#fff}
+.request{background:#073D60;color:#fff}
 .leave{text-decoration:underline;text-underline-offset:6px;padding:12px 0;font-size:16px}
 .request main{display:grid;grid-template-columns:.85fr 1.15fr;min-height:100vh;min-height:100svh}
 .chosen{padding:clamp(120px,19vh,190px) 40px 40px var(--gutter)}
