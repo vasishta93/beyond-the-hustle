@@ -1,25 +1,195 @@
 {
   "schemaVersion": 1,
   "stories": [
-    {"id":"page-home","title":"Home","kind":"page","source":"index.html"},
-    {"id":"page-experiences","title":"Experience discovery","kind":"page","source":"experiences.html"},
-    {"id":"page-about","title":"About","kind":"page","source":"about.html"},
-    {"id":"page-faq","title":"Organization FAQ","kind":"page","source":"faq.html"},
-    {"id":"page-rishikesh","title":"Rishikesh experience","kind":"page","source":"experience-rishikesh.html"},
-    {"id":"page-pause-play","title":"Pause & Play experience","kind":"page","source":"experience-pause-play.html"},
-    {"id":"page-template","title":"Experience authoring template","kind":"page","source":"experience-template.html"},
-    {"id":"shell-organization","title":"Organization shell","kind":"shell","source":"index.html","selectors":["header.topbar","footer"]},
-    {"id":"shell-experience","title":"Experience shell","kind":"shell","source":"experience-rishikesh.html","selectors":["header.topbar","footer"]},
-    {"id":"component-header","title":"Shared header","kind":"component","source":"index.html","selectors":["header.topbar"]},
-    {"id":"component-footer","title":"Shared footer","kind":"component","source":"index.html","selectors":["footer"]},
-    {"id":"component-button-light","title":"Button on light surface","kind":"component","source":"experiences.html","selectors":["a.button"]},
-    {"id":"component-button-dark","title":"Button on dark surface","kind":"component","source":"index.html","selectors":["footer"],"note":"Full footer preserves the production dark-surface context"},
-    {"id":"component-host-cards","title":"Experience host cards","kind":"component","source":"experience-rishikesh.html","selectors":["div.host-list"]},
-    {"id":"component-founder-cards","title":"Organization founder cards","kind":"component","source":"about.html","selectors":["div.host-detail-grid"]},
-    {"id":"component-event-facts","title":"Event facts","kind":"component","source":"experience-pause-play.html","selectors":["div.event-facts"]},
-    {"id":"component-experience-card","title":"Experience discovery card","kind":"component","source":"experiences.html","selectors":["article.experience-card"]},
-    {"id":"component-event-faq","title":"Experience FAQ disclosure","kind":"component","source":"experience-rishikesh.html","selectors":["div.faq-list"]},
-    {"id":"component-organization-faq","title":"Organization FAQ group","kind":"component","source":"faq.html","selectors":["div.faq-group"]},
-    {"id":"component-event-pricing","title":"Room pricing","kind":"component","source":"experience-rishikesh.html","selectors":["section#stay"],"note":"Stay section preserves the pricing cards’ inherited dark-surface colors"}
+    {
+      "id": "page-home",
+      "title": "Home",
+      "kind": "page",
+      "source": "index.html"
+    },
+    {
+      "id": "page-experiences",
+      "title": "Experience discovery",
+      "kind": "page",
+      "source": "experiences.html"
+    },
+    {
+      "id": "page-about",
+      "title": "About",
+      "kind": "page",
+      "source": "about.html"
+    },
+    {
+      "id": "page-faq",
+      "title": "Organization FAQ",
+      "kind": "page",
+      "source": "faq.html"
+    },
+    {
+      "id": "page-rishikesh",
+      "title": "Rishikesh experience",
+      "kind": "page",
+      "source": "experience-rishikesh.html"
+    },
+    {
+      "id": "page-pause-play",
+      "title": "Pause & Play experience",
+      "kind": "page",
+      "source": "experience-pause-play.html"
+    },
+    {
+      "id": "page-template",
+      "title": "Experience authoring template",
+      "kind": "page",
+      "source": "experience-template.html"
+    },
+    {
+      "id": "shell-organization",
+      "title": "Organization shell",
+      "kind": "shell",
+      "source": "index.html",
+      "selectors": [
+        "header.topbar",
+        "footer"
+      ]
+    },
+    {
+      "id": "shell-experience",
+      "title": "Experience shell",
+      "kind": "shell",
+      "source": "experience-rishikesh.html",
+      "selectors": [
+        "header.topbar",
+        "footer"
+      ]
+    },
+    {
+      "id": "component-header",
+      "title": "Shared header",
+      "kind": "component",
+      "source": "index.html",
+      "selectors": [
+        "header.topbar"
+      ]
+    },
+    {
+      "id": "component-footer",
+      "title": "Shared footer",
+      "kind": "component",
+      "source": "index.html",
+      "selectors": [
+        "footer"
+      ]
+    },
+    {
+      "id": "component-button-light",
+      "title": "Button on light surface",
+      "kind": "component",
+      "source": "experiences.html",
+      "selectors": [
+        "a.button"
+      ]
+    },
+    {
+      "id": "component-button-dark",
+      "title": "Button on dark surface",
+      "kind": "component",
+      "source": "index.html",
+      "selectors": [
+        "footer"
+      ],
+      "note": "Full footer preserves the production dark-surface context"
+    },
+    {
+      "id": "component-host-cards",
+      "title": "Experience host cards",
+      "kind": "component",
+      "source": "experience-rishikesh.html",
+      "selectors": [
+        "div.host-list"
+      ]
+    },
+    {
+      "id": "component-founder-cards",
+      "title": "Organization founder cards",
+      "kind": "component",
+      "source": "about.html",
+      "selectors": [
+        "div.host-detail-grid"
+      ]
+    },
+    {
+      "id": "component-event-facts",
+      "title": "Event facts",
+      "kind": "component",
+      "source": "experience-pause-play.html",
+      "selectors": [
+        "div.event-facts"
+      ]
+    },
+    {
+      "id": "component-experience-card",
+      "title": "Experience discovery card",
+      "kind": "component",
+      "source": "experiences.html",
+      "selectors": [
+        "article.experience-card"
+      ]
+    },
+    {
+      "id": "component-event-faq",
+      "title": "Experience FAQ disclosure",
+      "kind": "component",
+      "source": "experience-rishikesh.html",
+      "selectors": [
+        "div.faq-list"
+      ]
+    },
+    {
+      "id": "component-organization-faq",
+      "title": "Organization FAQ group",
+      "kind": "component",
+      "source": "faq.html",
+      "selectors": [
+        "div.faq-group"
+      ]
+    },
+    {
+      "id": "component-event-pricing",
+      "title": "Room pricing",
+      "kind": "component",
+      "source": "experience-rishikesh.html",
+      "selectors": [
+        "section#stay"
+      ],
+      "note": "Stay section preserves the pricing cards\u2019 inherited dark-surface colors"
+    },
+    {
+      "id": "component-home-purpose",
+      "title": "Organization purpose and origin",
+      "kind": "component",
+      "source": "index.html",
+      "selectors": [
+        "section.home-intro"
+      ]
+    },
+    {
+      "id": "component-home-calendar",
+      "title": "Compare upcoming experiences",
+      "kind": "component",
+      "source": "index.html",
+      "selectors": [
+        "section.home-calendar"
+      ]
+    },
+    {
+      "id": "component-home-care",
+      "title": "End-to-end experience care",
+      "kind": "component",
+      "source": "index.html",
+      "selectors": [
+        "section.home-care"
+      ]
+    }
   ]
 }

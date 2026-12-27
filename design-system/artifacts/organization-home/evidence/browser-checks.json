@@ -1,0 +1,44 @@
+[
+  {
+    "width": 360,
+    "overflow": false,
+    "broken": 0,
+    "h1": 1,
+    "sections": [
+      "home-intro",
+      "home-care",
+      "home-calendar",
+      "home-founders",
+      "section voices",
+      "home-community"
+    ]
+  },
+  {
+    "width": 768,
+    "overflow": false,
+    "broken": 0,
+    "h1": 1,
+    "sections": [
+      "home-intro",
+      "home-care",
+      "home-calendar",
+      "home-founders",
+      "section voices",
+      "home-community"
+    ]
+  },
+  {
+    "width": 1440,
+    "overflow": false,
+    "broken": 0,
+    "h1": 1,
+    "sections": [
+      "home-intro",
+      "home-care",
+      "home-calendar",
+      "home-founders",
+      "section voices",
+      "home-community"
+    ]
+  }
+]

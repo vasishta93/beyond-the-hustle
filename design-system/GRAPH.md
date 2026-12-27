@@ -32,6 +32,7 @@ flowchart TD
 |---|---|---|
 | Tokens | [`assets/tokens.css`](../assets/tokens.css) | Shared palette, type, spacing and other reusable values; consumed by both visual shells |
 | Organization shell | [`assets/org.css`](../assets/org.css) | Organization landing, discovery, about and FAQ pages; shared navigation, buttons, editorial layout |
+| Homepage composition | [`assets/home.css`](../assets/home.css) | Scoped `.organization-home` purpose, care, comparison and community patterns; consumes shared tokens and controls |
 | Experience shell | [`assets/event.css`](../assets/event.css) | Rishikesh and reusable event-template layouts; uses shared tokens. Pause & Play currently uses the organization shell |
 | Header | [`src/components/header.html`](../src/components/header.html) | Shared site navigation; active-page configuration is resolved by the build |
 | Footer | [`src/components/footer.html`](../src/components/footer.html) | Shared footer and organization links |

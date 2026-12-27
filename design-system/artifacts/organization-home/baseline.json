@@ -1,0 +1,26 @@
+{
+  "sourceCommit": "4164495",
+  "storyIds": [
+    "page-home",
+    "shell-organization",
+    "component-footer"
+  ],
+  "viewports": [
+    360,
+    768,
+    1440
+  ],
+  "invariants": [
+    "brand colours and fonts",
+    "event facts",
+    "existing destinations",
+    "supplied founder credentials and testimonials"
+  ],
+  "selection": "User authorized the proposed organization-first flow",
+  "evidence": [
+    "evidence/before-desktop.png"
+  ],
+  "limitations": [
+    "Original screenshot baseline retained at desktop only; original source and hash manifest preserved"
+  ]
+}
