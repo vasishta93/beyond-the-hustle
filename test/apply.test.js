@@ -61,6 +61,7 @@ test('each experience gets its own receipt', async () => {
   assert.match(emails[0].text, /Pause & Play in New Delhi/);
   assert.doesNotMatch(emails[0].text, /Ganga|Rishikesh|QR/);
   assert.match(emails[1].text, /By the Ganga in Rishikesh/);
+  for (const email of emails) assert.match(email.text, /payment details on WhatsApp/);
 });
 
 test('trying again never adds a second row', async () => {

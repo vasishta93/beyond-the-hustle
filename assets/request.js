@@ -4,12 +4,14 @@
     'pause-play': {
       date: '16 January', line: 'Pause & Play, New Delhi. ₹899 per person.', name: 'Pause & Play, 16 January 2027',
       title: 'A little about you', city: 'Where are you based?',
-      consent: 'I understand this is a request, not a confirmed booking. Seema will message me with the next step.'
+      consent: 'I understand this is a request, not a confirmed booking. I’ll get the payment details on WhatsApp, and my spot is held only after my payment is received.',
+      after: 'We’ll send you the payment details on WhatsApp. Your spot is confirmed once we’ve received your payment and sent you a confirmation.'
     },
     'by-the-ganga': {
       date: '20–21 February', line: 'By the Ganga, Rishikesh. From ₹12,000 per person.', name: 'By the Ganga, 20–21 February 2027',
       title: 'A little about your weekend', city: 'Where are you travelling from?',
-      consent: 'I understand this is a request, not a confirmed booking. My spot is held only after the hosts select me and my payment is received.'
+      consent: 'I understand this is a request, not a confirmed booking. My spot is held only after the hosts select me and my payment is received.',
+      after: 'If you’re selected, we’ll send you the payment details on WhatsApp within 24 hours. Your spot is confirmed once we’ve received your payment and sent you a confirmation.'
     }
   };
   const $ = id => document.getElementById(id);
@@ -117,7 +119,7 @@
     try {
       const reply = await fetch(form.dataset.endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data), signal: AbortSignal.timeout(50000) });
       if (!reply.ok) throw new Error(reply.status);
-      finish('We’ve got your request', 'Keep an eye on your email and WhatsApp for the next step. Your spot isn’t confirmed until you hear from us.');
+      finish('We’ve got your request', events[data.event].after);
     } catch {
       finish('Your request didn’t go through', 'We couldn’t confirm that your request was saved. Everything you wrote is still here, so you can try again, or send the same details to Seema on WhatsApp.', data, true);
     }
