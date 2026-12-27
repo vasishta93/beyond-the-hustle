@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1120" role="img" aria-labelledby="title desc">
+  <title id="title">Pause and Play pickleball court illustration</title>
+  <desc id="desc">An editorial illustration of a pickleball paddle and perforated ball over a deep blue court.</desc>
+  <rect width="1000" height="1120" fill="#073D60"/>
+  <path d="M-80 725 1080 220v575L-80 1300Z" fill="#F46451" opacity=".96"/>
+  <path d="M0 813 1000 377M0 945 1000 509M240 1120 240 0M760 1120V0" fill="none" stroke="#FAF9F6" stroke-width="5" opacity=".85"/>
+  <path d="M0 563 1000 125" fill="none" stroke="#FAF9F6" stroke-width="3" opacity=".35"/>
+  <g transform="rotate(-28 570 474)">
+    <rect x="510" y="600" width="104" height="270" rx="48" fill="#FAF9F6"/>
+    <ellipse cx="562" cy="470" rx="172" ry="210" fill="#F46451" stroke="#FAF9F6" stroke-width="14"/>
+    <ellipse cx="562" cy="470" rx="131" ry="164" fill="none" stroke="#073D60" stroke-width="4" opacity=".6"/>
+    <g fill="#073D60">
+      <circle cx="498" cy="360" r="11"/><circle cx="560" cy="336" r="11"/><circle cx="622" cy="359" r="11"/>
+      <circle cx="461" cy="415" r="11"/><circle cx="523" cy="415" r="11"/><circle cx="585" cy="415" r="11"/><circle cx="647" cy="415" r="11"/>
+      <circle cx="461" cy="480" r="11"/><circle cx="523" cy="480" r="11"/><circle cx="585" cy="480" r="11"/><circle cx="647" cy="480" r="11"/>
+      <circle cx="478" cy="545" r="11"/><circle cx="540" cy="545" r="11"/><circle cx="602" cy="545" r="11"/><circle cx="632" cy="545" r="11"/>
+      <circle cx="516" cy="594" r="11"/><circle cx="578" cy="604" r="11"/>
+    </g>
+  </g>
+  <circle cx="800" cy="210" r="13" fill="#FAF9F6" opacity=".75"/>
+  <circle cx="848" cy="190" r="7" fill="#F46451"/>
+  <circle cx="158" cy="1000" r="11" fill="#FAF9F6" opacity=".7"/>
+</svg>
