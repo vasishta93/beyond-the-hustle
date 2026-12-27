@@ -13,26 +13,52 @@ async function backUp(record) {
   }
 }
 
-async function sendReceipt(record) {
+async function sendEmail(kind, requestId, email) {
   if (!process.env.RESEND_API_KEY || !process.env.RETREAT_FROM_EMAIL) return false;
   try {
     const reply = await fetch('https://api.resend.com/emails', {
       method: 'POST',
       signal: AbortSignal.timeout(5000),
-      headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, 'Content-Type': 'application/json', 'Idempotency-Key': `application-receipt/${record.requestId}` },
-      body: JSON.stringify({
-        from: process.env.RETREAT_FROM_EMAIL,
-        to: [record.email],
-        subject: 'We’ve got your request',
-        text: `Hi there,\n\n${events[record.event].receipt}\n\nIf you have a question, message Seema on WhatsApp: https://wa.me/918826134311\n\nWarmly,\nSeema and Vasishta\nBeyond the Hustle`
-      })
+      headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, 'Content-Type': 'application/json', 'Idempotency-Key': `application-${kind}/${requestId}` },
+      body: JSON.stringify({ from: process.env.RETREAT_FROM_EMAIL, ...email })
     });
-    if (!reply.ok) console.error('Receipt provider returned', reply.status);
+    if (!reply.ok) console.error(`Email provider refused the ${kind}:`, reply.status);
     return reply.ok;
   } catch {
-    console.error('Receipt delivery request failed');
+    console.error(`Sending the ${kind} failed`);
     return false;
   }
+}
+
+const sendReceipt = record => sendEmail('receipt', record.requestId, {
+  to: [record.email],
+  subject: 'We’ve got your request',
+  text: `Hi there,\n\n${events[record.event].receipt}\n\nIf you have a question, message Seema on WhatsApp: https://wa.me/918826134311\n\nWarmly,\nSeema and Vasishta\nBeyond the Hustle`
+});
+
+// Tells the hosts someone is waiting. The address is a private setting because this code is public.
+async function sendAlert(record) {
+  if (!process.env.REQUEST_ALERT_EMAIL) return false;
+  const event = events[record.event];
+  const lines = [
+    `Experience: ${event.name}`,
+    `Name: ${record.name}`,
+    `WhatsApp: https://wa.me/${record.phone.slice(1)}`,
+    `Email: ${record.email}`,
+    `What they do: ${record.work}`,
+    `City: ${record.city}`,
+    record.room && `Room: ${record.room}`,
+    record.diet && `Dietary needs: ${record.diet}`,
+    `Hoping for: ${record.goal}`,
+    record.project && `Working on: ${record.project}`,
+    record.heard && `Heard from: ${record.heard}`
+  ].filter(Boolean);
+  return sendEmail('alert', record.requestId, {
+    to: [process.env.REQUEST_ALERT_EMAIL],
+    reply_to: record.email,
+    subject: `New request for ${event.name.split(',')[0]}: ${record.name.replace(/\s+/g, ' ')}`,
+    text: `${lines.join('\n')}\n\nThis is saved in the applications sheet. They’re expecting the next step from you on WhatsApp.`
+  });
 }
 
 export default async function apply(req, res) {
@@ -52,7 +78,7 @@ export default async function apply(req, res) {
     console.error('Request sheet save failed:', error.message);
     return res.status(503).end();
   }
-  // A receipt that fails must never undo a saved request.
-  const receiptAccepted = await sendReceipt(record);
+  // An email that fails must never undo a saved request.
+  const [receiptAccepted] = await Promise.all([sendReceipt(record), sendAlert(record)]);
   return res.status(201).json({ saved: true, receiptAccepted });
 }

@@ -15,6 +15,7 @@ beforeEach(() => {
   process.env.RETREAT_GOOGLE_SERVICE_ACCOUNT = JSON.stringify({ client_email: 'test@example.com', private_key: privateKey });
   process.env.RESEND_API_KEY = 'test';
   process.env.RETREAT_FROM_EMAIL = 'test@example.com';
+  delete process.env.REQUEST_ALERT_EMAIL;
 });
 console.error = () => {};
 globalThis.fetch = async (url, options = {}) => {
@@ -73,6 +74,23 @@ test('trying again never adds a second row', async () => {
   assert.equal((await post(body)).status, 201);
   assert.equal((await post(body)).status, 201);
   assert.equal(rows.length, 1);
+});
+
+test('tells the hosts about each saved request, and only saved ones', async () => {
+  process.env.REQUEST_ALERT_EMAIL = 'hosts@example.com';
+  const body = { ...ganga(), name: 'Test\nPerson' };
+  sheetUp = false;
+  await post(body);
+  assert.equal(emails.length, 0);
+  sheetUp = true;
+  assert.equal((await post(body)).data.receiptAccepted, true);
+  assert.equal(emails.length, 2);
+  const alert = emails.find(e => e.to[0] === 'hosts@example.com');
+  assert.equal(alert.subject, 'New request for By the Ganga: Test Person');
+  assert.equal(alert.reply_to, 't@example.com');
+  assert.match(alert.text, /https:\/\/wa\.me\/919876543210\n/);
+  assert.match(alert.text, /Room: shared\nDietary needs: No nuts/);
+  assert.equal(emails.find(e => e !== alert).to[0], 't@example.com');
 });
 
 test('a failed receipt still counts as saved', async () => {
