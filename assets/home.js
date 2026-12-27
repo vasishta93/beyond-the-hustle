@@ -40,7 +40,11 @@
   beats.forEach(b => arrive.observe(b));
 
   // A card taller than the screen scrolls to its end before it pins.
-  const pin = () => cards.forEach(c => c.style.setProperty('--pin', `${Math.min(0, innerHeight - c.offsetHeight)}px`));
+  const stops = [...deck.querySelectorAll('.stop')];
+  const pin = () => cards.forEach((c, i) => {
+    c.style.setProperty('--pin', `${Math.min(0, innerHeight - c.offsetHeight)}px`);
+    stops[i].style.setProperty('--h', `${c.offsetHeight}px`);
+  });
   const sizes = new ResizeObserver(pin);
   cards.forEach(c => sizes.observe(c));
   addEventListener('resize', pin);
@@ -60,13 +64,72 @@
     sink();
   }
 
+  // One wheel or trackpad gesture, or one key press, moves one card. Touch gets the same from scroll snapping in CSS.
+  if (!calm) {
+    const root = document.documentElement;
+    const top = i => stops[i].offsetTop;
+    const end = i => top(i) + Math.max(0, cards[i].offsetHeight - innerHeight);
+    let frame = 0, target = 0;
+    const halt = () => { cancelAnimationFrame(frame); frame = 0; };
+    const here = () => (frame ? target : scrollY);
+    const at = y => stops.reduce((found, s, i) => (y >= s.offsetTop - 2 ? i : found), 0);
+    const glide = (y, ms) => {
+      halt();
+      root.style.scrollSnapType = 'none';
+      const from = scrollY, began = performance.now();
+      target = y;
+      const tick = now => {
+        const t = Math.min(1, Math.max(0, (now - began) / ms));
+        scrollTo({ top: from + (y - from) * (1 - (1 - t) ** 3), behavior: 'instant' });
+        frame = t < 1 ? requestAnimationFrame(tick) : 0;
+      };
+      frame = requestAnimationFrame(tick);
+    };
+    // Scroll inside a tall card until its edge; only a new gesture goes past it.
+    const inside = (dir, by) => {
+      const y = here(), i = at(y);
+      const room = dir > 0 ? end(i) - y : y - top(i);
+      if (room <= 2) return false;
+      glide(y + dir * Math.min(room, by), 180);
+      return true;
+    };
+    const next = dir => {
+      const i = at(here()) + dir;
+      if (cards[i]) glide(dir > 0 ? top(i) : end(i), 650);
+    };
+
+    let last = 0, began = 0, size = 0, way = 0, spent = false;
+    addEventListener('wheel', e => {
+      if (e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY) || !e.deltaY) return;
+      e.preventDefault();
+      const by = Math.abs(e.deltaY) * [1, 32, innerHeight][e.deltaMode], dir = Math.sign(e.deltaY), now = e.timeStamp;
+      // Momentum only fades, so a pause, a turn or a fresh push means a new gesture.
+      const fresh = now - last > 160 || dir !== way || (now - began > 700 && by > 20 && by > size * 1.8) || (now - began > 900 && by >= 100 && by >= size);
+      last = now; size = by; way = dir;
+      if (fresh) { began = now; spent = !inside(dir, by); if (spent) next(dir); }
+      else if (!spent) inside(dir, by);
+    }, { passive: false });
+
+    addEventListener('keydown', e => {
+      if (e.altKey || e.ctrlKey || e.metaKey || e.target.closest('a,button,input,textarea,select,summary')) return;
+      const dir = { ArrowDown: 1, PageDown: 1, ArrowUp: -1, PageUp: -1, ' ': e.shiftKey ? -1 : 1 }[e.key];
+      if (!dir) return;
+      e.preventDefault();
+      if (!e.repeat && !inside(dir, innerHeight * 0.8)) next(dir);
+    });
+    addEventListener('pointerdown', halt);
+    addEventListener('touchstart', () => { halt(); root.style.scrollSnapType = ''; }, { passive: true });
+    let on = 0;
+    addEventListener('scroll', () => { on = at(scrollY + 2); }, { passive: true });
+    addEventListener('resize', () => { if (root.style.scrollSnapType) { halt(); scrollTo({ top: top(on), behavior: 'instant' }); } });
+  }
+
   // Keyboard focus can land on a card that is underneath: bring that card back.
   deck.addEventListener('focusin', e => {
     const i = cards.indexOf(e.target.closest('.card'));
     const next = cards[i + 1];
     if (i < 0 || !next || !e.target.matches(':focus-visible')) return;
     if (next.getBoundingClientRect().top < e.target.getBoundingClientRect().bottom) {
-      const stops = deck.querySelectorAll('.stop');
       scrollTo(0, stops[i].offsetTop + Math.max(0, cards[i].offsetHeight - innerHeight));
     }
   });
