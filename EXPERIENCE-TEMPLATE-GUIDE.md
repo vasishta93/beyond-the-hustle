@@ -16,6 +16,7 @@
 ## Main placeholders
 
 - Identity: `EXPERIENCE_NAME`, `SHORT_DESCRIPTION`, `LOCATION`, `DATE_RANGE`, `GROUP_SIZE`, `DURATION`
+- Link preview, shown when the page is shared on WhatsApp: `PAGE_FILE`, `SHARE_TITLE`, `SHARE_LINE`, `SHARE_IMAGE` (a 1200 by 630 JPG in `assets/`)
 - Hero: `HERO_IMAGE_PATH`, `HERO_IMAGE_ALT_TEXT`, `HERO_DESCRIPTION`, `STARTING_PRICE`, `HERO_CTA_NOTE`
 - Content: intro, included items, day-by-day schedule, host names/roles/bios/photos, stay details and prices
 - Booking: event id, booking process, refund terms, FAQ questions and answers

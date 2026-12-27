@@ -18,9 +18,17 @@
   const form = $('request');
   const steps = [...form.querySelectorAll('.step')];
   const last = steps.length - 2;
-  // One ID per visit, so trying again can never create a second request.
-  const requestId = crypto.randomUUID();
+  // Answers stay in this tab until they are sent, so a refresh loses nothing.
+  // The ID is kept with them, so trying again can never create a second request.
+  const draft = {
+    read() { try { return JSON.parse(sessionStorage.getItem('request')) || {}; } catch { return {}; } },
+    write(v) { try { sessionStorage.setItem('request', JSON.stringify(v)); } catch { /* private browsing */ } },
+    clear() { try { sessionStorage.removeItem('request'); } catch { /* private browsing */ } }
+  };
+  const saved = draft.read();
+  const requestId = saved.requestId || crypto.randomUUID();
   let at = 0;
+  let first = 0;
 
   const choose = () => {
     const e = events[form.elements.event.value];
@@ -39,6 +47,7 @@
 
   const show = (to, focus = true) => {
     at = to;
+    first = Math.min(first, at);
     steps.forEach((s, i) => {
       s.classList.toggle('past', i < at);
       s.classList.toggle('now', i === at);
@@ -47,7 +56,7 @@
     form.querySelector('.controls').hidden = at > last;
     $('back').style.visibility = at ? 'visible' : 'hidden';
     $('next').textContent = at === last ? 'Send my request' : 'Next';
-    $('progress').textContent = `${at + 1} of ${last + 1}`;
+    $('progress').textContent = `${at - first + 1} of ${last - first + 1}`;
     steps[at].scrollTop = 0;
     // On short screens the page itself scrolls, so bring the new card's heading back into view.
     if (focus) scrollTo(0, 0);
@@ -104,6 +113,15 @@
     show(last + 1);
   };
 
+  let sent = false;
+  const keep = () => {
+    if (sent) return;
+    const answers = Object.fromEntries(new FormData(form));
+    delete answers.consent;
+    delete answers.website;
+    draft.write({ requestId, answers });
+  };
+
   const send = async () => {
     const data = Object.fromEntries(new FormData(form));
     data.requestId = requestId;
@@ -119,6 +137,8 @@
     try {
       const reply = await fetch(form.dataset.endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data), signal: AbortSignal.timeout(50000) });
       if (!reply.ok) throw new Error(reply.status);
+      draft.clear();
+      sent = true;
       finish('We’ve got your request', events[data.event].after);
     } catch {
       finish('Your request didn’t go through', 'We couldn’t confirm that your request was saved. Everything you wrote is still here, so you can try again, or send the same details to Seema on WhatsApp.', data, true);
@@ -128,8 +148,13 @@
     $('retry').textContent = 'Try again';
   };
 
-  form.addEventListener('change', e => { if (e.target.name === 'event') { choose(); clear(steps[0]); } });
+  form.addEventListener('change', e => { if (e.target.name === 'event') { choose(); clear(steps[0]); } keep(); });
+  // A tap on an experience moves straight on. Keyboard users still choose, then press Next.
+  steps[0].addEventListener('click', e => {
+    if (e.target.name === 'event' && e.clientX && at === 0) setTimeout(() => { if (at === 0) show(1); }, 220);
+  });
   form.addEventListener('input', e => {
+    keep();
     const note = $(`${e.target.name}-error`);
     if (note && e.target.checkValidity()) clear(note.parentElement);
   });
@@ -143,7 +168,12 @@
 
   // Links from an event page arrive with that event already chosen.
   const wanted = location.hash.slice(1);
-  if (events[wanted]) form.querySelector(`[value="${wanted}"]`).checked = true;
+  Object.entries(saved.answers || {}).forEach(([name, value]) => {
+    const field = form.elements[name];
+    if (field) field.value = value;
+  });
+  if (events[wanted]) form.elements.event.value = wanted;
   choose();
-  show(events[wanted] ? 1 : 0, false);
+  first = events[wanted] ? 1 : 0;
+  show(first, false);
 })();

@@ -193,3 +193,17 @@ nav{display:none}.mobile-menu{display:block}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 /* An event's two buttons share one row on a phone */
 @media(max-width:620px){.event .actions,.compare .actions{width:100%;gap:8px}.event .actions .button,.compare .actions .button{flex:1 1 auto;justify-content:center;padding-inline:12px;font-size:15px;white-space:nowrap}}
+
+/* Booking button that stays in the header on every page */
+.topbar nav{margin-left:auto}
+.book{display:inline-flex;align-items:center;gap:.28em;min-height:44px;padding:0 20px;margin-left:clamp(20px,3vw,48px);border-radius:999px;background:var(--orange);color:var(--deep);font-size:16px;font-weight:700;white-space:nowrap}
+.book:hover{background:#FF8573}
+.topbar .book:focus-visible{outline-color:#fff}
+.book-note{font-size:16px;margin:14px 0 0}
+.quotes{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,76px);margin-top:clamp(32px,4vw,56px)}
+.quotes figure{margin:0;padding-top:22px;border-top:1px solid var(--line)}
+.quotes blockquote{margin:0 0 18px;font:400 clamp(21px,1.8vw,27px)/1.35 var(--serif);letter-spacing:-.015em;text-wrap:pretty}
+.quotes figcaption{font-size:15px}.quotes figcaption b{display:block;font-size:16px}
+@media(max-width:850px){.quotes{grid-template-columns:1fr}}
+@media(max-width:620px){.topbar .brand img{width:136px}.book{margin-left:auto;padding:0 16px;font-size:15px}.book+.mobile-menu summary{padding-left:18px}}
+@media(max-width:389px){.book span{display:none}}

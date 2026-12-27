@@ -10,6 +10,14 @@
   <link rel="preload" href="assets/fonts/hedvig-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/hanken-latin.woff2" as="font" type="font/woff2" crossorigin>
   <meta name="theme-color" content="#052C46">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://beyondthehustle.life/request.html">
+  <meta property="og:title" content="Book your slot | Beyond the Hustle">
+  <meta property="og:description" content="Takes 2 minutes. You pay only if you’re selected.">
+  <meta property="og:image" content="https://beyondthehustle.life/assets/share-home.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
 </head>
 <body class="request">
   <header class="topbar">
@@ -20,7 +28,8 @@
     <aside class="chosen" aria-live="polite">
       <p class="chosen-kind">Book your slot</p>
       <h1 id="chosen-date">Come alone. Leave with your people.</h1>
-      <p id="chosen-line">Takes about two minutes.</p>
+      <p id="chosen-line">Pick your date to begin.</p>
+      <p class="chosen-note">Takes about 2 minutes. No payment now.</p>
     </aside>
     <!-- api/apply.js receives requests. The shared design preview has no server, so its copy leaves data-endpoint empty and sends nothing. -->
     <form id="request" data-endpoint="/api/apply" novalidate>

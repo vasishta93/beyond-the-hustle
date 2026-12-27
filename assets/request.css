@@ -4,6 +4,7 @@
 .request main{display:grid;grid-template-columns:.85fr 1.15fr;min-height:100vh;min-height:100svh}
 .chosen{padding:clamp(120px,19vh,190px) 40px 40px var(--gutter)}
 .chosen p{margin:0;font-size:19px;max-width:22em}
+.chosen .chosen-note{margin-top:10px;font-size:17px}
 .chosen h1{font-size:clamp(44px,5.4vw,84px);line-height:1;letter-spacing:-.035em;margin:12px 0 20px;text-wrap:balance}
 #request{position:relative;overflow:hidden;overflow:clip;margin-top:88px;color:var(--ink)}
 .step{position:absolute;inset:0;margin:0;border:0;min-width:0;padding:clamp(32px,5vh,60px) clamp(24px,4.5vw,72px) 120px;overflow-y:auto;background:var(--paper);border-radius:28px 0 0;transition:transform .55s cubic-bezier(.3,.7,.2,1),filter .55s,visibility .55s;transform:translateY(105%);visibility:hidden}
@@ -51,6 +52,7 @@
 .chosen-kind{display:none}
 .chosen h1{font-size:34px;margin:0 0 4px}
 .chosen p{font-size:16px}
+.chosen .chosen-note{margin-top:2px;font-size:16px}
 #request{margin-top:0;min-height:560px}
 .step{border-radius:28px 28px 0 0;padding:28px var(--gutter) 110px}
 .controls{padding-inline:var(--gutter)}

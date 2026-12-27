@@ -88,11 +88,20 @@ html{scroll-snap-type:y mandatory}
 .hosts .portraits img{height:min(42vh,520px);object-fit:cover;object-position:50% 20%}
 .hosts .portraits .photo-s{margin-top:clamp(28px,6vh,80px)}
 .hosts .partners{padding-top:20px}
-.event .event-copy{padding-block:clamp(26px,3.6vh,76px)}
+.event .event-copy{padding-block:clamp(18px,3.2vh,76px)}
 .event .event-date{font-size:min(8vw,15vh,124px);margin-bottom:16px}
-.event .event-foot{margin:18px 0 22px}
+.event .event-foot{margin:14px 0 18px}
+.event .book-note{margin-top:10px}
 .event .actions{margin-top:0;gap:12px 16px}
 }
+@media(min-width:851px){.event .event-date{white-space:nowrap}}
+/* Shorter laptops: tighten the event cards so each still fits one screen */
+@media(min-width:851px) and (max-height:799px){
+.event .event-date{font-size:min(8vw,12.5vh,124px);margin-bottom:10px}
+.event .event-line{margin:8px 0 16px}
+.event dl div{padding-block:8px}
+}
+@media(min-width:851px) and (max-height:739px){.event dl div{padding-block:4px}.event .event-foot{margin:10px 0 12px}.event .book-note{margin-top:6px}}
 /* The photo fills the card and never makes it taller */
 @media(min-width:851px){.event-day>img{height:0;min-height:100%}}
 @media(max-width:850px){.event-day{grid-template-columns:1fr}.event-day>img{aspect-ratio:4/3;height:auto}.event-day .event-copy{padding-left:var(--gutter)}}
