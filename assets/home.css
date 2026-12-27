@@ -51,6 +51,7 @@ html{scroll-snap-type:y mandatory}
 .words-list{display:grid;grid-template-columns:1fr 1fr;gap:clamp(22px,4vh,44px) clamp(28px,5vw,80px)}
 .words-list figure,.words-list figure:last-child{margin:0;padding:clamp(18px,3.4vh,34px) 0 0;border:0;border-top:1px solid #BFCBD2}
 .words-list .words-main{grid-column:1/-1}
+.words-list blockquote{text-wrap:pretty}
 .words-list .words-main blockquote{max-width:30em;text-wrap:pretty;font-size:clamp(27px,2.9vw,42px)}
 @media(max-width:620px){
 .card.words{padding-block:28px;gap:18px}
@@ -91,6 +92,8 @@ html{scroll-snap-type:y mandatory}
 .event .event-date{font-size:min(8vw,15vh,124px);margin-bottom:16px}
 .event .event-foot{margin:18px 0 22px}
 }
+/* The photo fills the card and never makes it taller */
+@media(min-width:851px){.event-day>img{height:0;min-height:100%}}
 @media(max-width:850px){.event-day{grid-template-columns:1fr}.event-day>img{aspect-ratio:4/3;height:auto}.event-day .event-copy{padding-left:var(--gutter)}}
 @media(max-width:620px){
 .event .event-date{font-size:clamp(50px,15vw,84px)}

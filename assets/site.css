@@ -16,7 +16,7 @@ h3{letter-spacing:-.02em;line-height:1.1;margin:0}
 p{text-wrap:pretty}
 a:focus-visible,summary:focus-visible{outline:3px solid var(--orange);outline-offset:4px}
 .footer a:focus-visible{outline-color:var(--deep)}
-.button{display:inline-flex;align-items:center;min-height:52px;padding:12px 24px;background:var(--ink);color:#fff;font-size:16px;font-weight:700}
+.button{display:inline-flex;align-items:center;min-height:52px;padding:12px 28px;border-radius:999px;background:var(--ink);color:#fff;font-size:16px;font-weight:700}
 .button:hover{background:var(--deep)}
 .button.light{background:var(--paper);color:var(--ink)}
 .button.light:hover{background:#fff}

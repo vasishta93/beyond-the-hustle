@@ -11,7 +11,7 @@
 .step.past{transform:scale(.94);filter:brightness(.6);visibility:hidden}
 .step h2{font-size:clamp(32px,3.4vw,50px);margin-bottom:28px;outline:none}
 .step label:not(.pick,.agree,.rooms label),.step [role=radiogroup]{display:block;margin:0 0 20px;max-width:560px;font-weight:700}
-.step input:not([type=radio],[type=checkbox]),.step textarea,.step select{display:block;width:100%;margin-top:8px;min-height:52px;padding:12px 14px;border:1px solid #7D94A2;border-radius:0;background:#fff;color:var(--ink);font:400 17px/1.4 var(--sans)}
+.step input:not([type=radio],[type=checkbox]),.step textarea,.step select{display:block;width:100%;margin-top:8px;min-height:52px;padding:12px 14px;border:1px solid #7D94A2;border-radius:12px;background:#fff;color:var(--ink);font:400 17px/1.4 var(--sans)}
 .step textarea{resize:vertical}
 .step :is(input,textarea,select):focus-visible{outline:3px solid var(--orange);outline-offset:2px}
 .step ::placeholder{color:#5E7482}
