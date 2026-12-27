@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Request your spot · Beyond the Hustle</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f4eb;color:#163d39;font:1rem/1.5 system-ui,sans-serif}main{max-width:44rem;margin:auto;padding:2rem 1.2rem 4rem}img{width:10rem}h1{font:clamp(2.5rem,8vw,4rem)/1.05 Georgia,serif;margin:2rem 0 .5rem}form{margin:2rem 0}label,legend{font-weight:650}label{display:block}input,select,textarea{font:inherit;color:inherit}input:not([type=radio],[type=checkbox],[type=hidden]),select,textarea{width:100%;background:white;border:1px solid #82948a;border-radius:.45rem;padding:.7rem;margin:.35rem 0 1.2rem}textarea{min-height:6rem;resize:vertical}small{display:block}fieldset{margin:0 0 1.2rem;padding:.8rem;border:1px solid #82948a;border-radius:.45rem}fieldset label{padding:.4rem}button{background:#a93e2d;color:white;border:0;border-radius:.45rem;font:700 1rem system-ui;padding:1rem 1.4rem;cursor:pointer}button:disabled{opacity:.65}a{color:inherit}[hidden]{display:none}
+
+@font-face{font-family:Geist;src:url('assets/fonts/Geist-Variable.woff2') format('woff2');font-weight:100 900;font-display:swap}
+body{font-family:Geist,system-ui,sans-serif;background:#f8f6ef}
+main{max-width:80rem;margin:auto;padding:clamp(1rem,4vw,4rem);display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1fr);gap:clamp(2rem,6vw,6rem);align-items:start}
+.cover{position:sticky;top:2rem;min-height:min(44rem,88svh);padding:clamp(1.3rem,3vw,3rem);border-radius:1rem;display:flex;flex-direction:column;justify-content:space-between;color:white;background:linear-gradient(0deg,#062d31e8,transparent 65%),url('assets/ganga-riverbank.jpg') center/cover}
+.cover a{align-self:flex-start;background:#fffaf0;border-radius:.45rem;padding:.6rem .8rem;display:inline-flex}
+h1{font-size:clamp(3rem,5vw,5rem);line-height:.98;letter-spacing:-.05em;max-width:8ch}
+.cover p{margin:.75rem 0 0}.panel{min-width:0}
+.notice{border-left:3px solid #ae4932;padding:.55rem 1rem;background:#f1eadc}.notice a{font-weight:650}
+h2{font:normal clamp(1.6rem,3vw,2.2rem)/1.15 Georgia,serif;letter-spacing:-.035em;margin:2rem 0 1.2rem;padding-top:1.4rem;border-top:1px solid #c5ccc0}
+small{color:#486058;margin-top:.2rem}input,textarea,select{accent-color:#24594d}
+:focus-visible{outline:3px solid #28706d;outline-offset:3px}
+fieldset{background:white;border-color:#bdc8bc}fieldset label{border-radius:.35rem}fieldset label:has(:checked){background:#dfebe0}
+@media(max-width:720px){main{display:block;padding:1rem}.cover{position:static;min-height:16rem;background-position:center 46%}.panel{padding:.4rem .25rem}h1{max-width:none;font-size:2.9rem}}
+.home-link{display:inline-flex;align-items:center;gap:.5rem;border:1px solid #80968c;border-radius:.45rem;padding:.5rem .85rem;font-weight:650;text-decoration:none}.home-link:hover{background:#dfebe0}
+</style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baskervville:ital,wght@0,400;1,400&amp;display=swap"><style>
+:is(h1,h2,h3,h4,h5,h6), :is(h1,h2,h3,h4,h5,h6) :is(span,em,strong,a) { font-family: "Baskervville", Georgia, serif !important; font-weight: 400 !important; }
+</style></head><body><main><section class="cover"><a href="/"><img src="assets/wordmark.svg" alt="Beyond the Hustle home"></a><div><h1>Request your spot</h1><p>Rishikesh · 20–21 February 2027</p></div></section><div class="panel"><a class="home-link" href="/"><span aria-hidden="true">←</span> Back to home</a><form id="application" method="post" action="/api/apply">
+<h2>Your details</h2><label for="name">Full name</label><input id="name" name="name" autocomplete="name" maxlength="150" required>
+<label for="email">Email</label><input type="email" id="email" name="email" autocomplete="email" maxlength="254" required>
+<label for="phone">WhatsApp number with country code</label><small id="ph">We'll send your payment details here if you're selected.</small><input type="tel" id="phone" name="phone" autocomplete="tel" placeholder="+91 98765 43210" aria-describedby="ph" maxlength="30" required>
+<label for="work">What do you do?</label><small id="wh">For example: “Founder of a D2C skincare brand” or “Freelance designer.”</small><input id="work" name="work" maxlength="250" aria-describedby="wh" required>
+<label for="city">Where are you travelling from?</label><select id="city" name="city" required><option value="">Choose a city</option><option>Delhi</option><option>Noida</option><option>Ghaziabad</option><option>Gurugram</option><option>Faridabad</option><option>Other</option></select>
+<div id="otherWrap" hidden><label for="other">Your city</label><input id="other" name="other" maxlength="120"></div>
+<h2>Your weekend</h2><label for="goal">What are you hoping to get from this weekend?</label><small id="gh">A couple of sentences is plenty.</small><textarea id="goal" name="goal" aria-describedby="gh" maxlength="3000" required></textarea>
+<label for="project">What's something you're working on or thinking through right now? (optional)</label><small id="jh">This helps the hosts bring the right people together.</small><textarea id="project" name="project" aria-describedby="jh" maxlength="3000"></textarea>
+<fieldset><legend>Room preference</legend><label><input type="radio" name="preference" value="shared" required> Shared room · ₹12,000</label><label><input type="radio" name="preference" value="private" required> Private room · ₹14,000</label></fieldset>
+<label for="source">How did you hear about this? (optional)</label><select id="source" name="source"><option value="">Select an option</option><option>Instagram</option><option>WhatsApp</option><option>LinkedIn</option><option>Friend or colleague</option><option>Vasishta</option><option>Seema</option><option>Other</option></select>
+<input type="hidden" name="room"><input type="hidden" name="src">
+<label><input type="checkbox" name="consent" required> I understand this is a request, not a confirmed booking. My spot is held only after the hosts select me and my payment is received.</label><p><button>Request your spot</button></p></form><p role="status" id="status"></p><script>
+const form=document.querySelector('form'),fields=form.elements,params=new URLSearchParams(location.search),statusText=document.querySelector('#status');
+fields.src.value=params.get('src')||'';fields.room.value=params.get('room')||'';
+if(['shared','private'].includes(fields.room.value)) fields.preference.value=fields.room.value;
+function cityChanged(){const other=fields.city.value==='Other';document.querySelector('#otherWrap').hidden=!other;fields.other.required=other;fields.other.disabled=!other}
+fields.city.onchange=cityChanged;cityChanged();
+fields.phone.oninput=()=>fields.phone.setCustomValidity('');
+let requestId=crypto.randomUUID();
+form.onsubmit=async event=>{event.preventDefault();if(!/^\+[1-9]\d{7,14}$/.test(fields.phone.value.replace(/[ ()-]/g,''))){fields.phone.setCustomValidity('Include your country code, for example +91 98765 43210');fields.phone.reportValidity();return}
+const button=form.querySelector('button');button.disabled=true;statusText.textContent='Sending your request…';
+try{const response=await fetch(form.action,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...Object.fromEntries(new FormData(form)),requestId})});if(response.status!==201)throw Error();form.hidden=true;statusText.textContent='Request received. The hosts will review your application and send payment details if you’re selected.';statusText.scrollIntoView()}catch{statusText.textContent='Your request could not be confirmed. Please try again.';button.disabled=false}};
+</script></div></main></body></html>

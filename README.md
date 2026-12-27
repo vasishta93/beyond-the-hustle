@@ -41,3 +41,9 @@ Open `/stories/` to inspect components, shells and full pages. Edit `src/pages/*
 Design changes follow the repository skills: **baseline → review → ideate → translate**. Use `design-system/artifacts/` for variants and comparison evidence; only the selected direction becomes production source. The initial source audit is in `design-system/reviews/initial-audit.md`. Existing screenshots and scratch pages outside this system are historical working files, not canonical stories.
 
 The generic experience template is an authoring reference with unresolved content placeholders and `noindex`; it must not be used as a real event. Booking forms are external links in this repository, not a locally implemented submission backend. Building this project does not deploy the live website.
+
+## Vercel production
+
+`npm run build:production` stages only visitor-facing pages and assets in `dist/`. `vercel.json` selects that output; design artifacts and the authoring template are excluded. Root `api/apply.js` retains the existing application handler and Resend receipt flow from the previous production site. `interest.html` is the booking page, maintained directly; it retains its existing layout.
+
+The handler preserves the deployed Blob backup and application-sheet integration. Existing Vercel project environment variables are required: `BLOB_READ_WRITE_TOKEN`, `RETREAT_GOOGLE_SERVICE_ACCOUNT`, optional `RETREAT_SHEET_TAB_ID`, `RESEND_API_KEY` and `RETREAT_FROM_EMAIL`. Never commit their values. Form and receipt dates are updated to 20–21 February 2027. The legacy `/rishikesh.html` route redirects to the current experience page.

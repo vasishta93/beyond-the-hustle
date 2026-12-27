@@ -7,7 +7,13 @@
     "stories": "npm run build && node scripts/stories.mjs",
     "baseline": "npm run build && node scripts/stories.mjs --baseline",
     "check": "node scripts/check.mjs",
-    "dev": "python3 -m http.server 4173 --bind 127.0.0.1"
+    "dev": "python3 -m http.server 4173 --bind 127.0.0.1",
+    "build:production": "node scripts/build.mjs && node scripts/production.mjs"
   },
-  "engines": { "node": ">=20" }
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@vercel/blob": "2.9.0"
+  }
 }
