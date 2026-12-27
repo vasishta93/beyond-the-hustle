@@ -11,99 +11,101 @@
   <meta name="theme-color" content="#052C46">
 </head>
 <body>
+  <!-- Every section is a card that slides over the one before it. Links point at the empty .stop markers, because the cards themselves stay pinned.
+       Using a photo in the hero later: see the note at the top of assets/home.css. -->
+  <div class="deck" id="top">
   <header class="topbar">
     <a class="brand" href="#top" aria-label="Beyond the Hustle home"><img src="assets/wordmark-light.svg" alt="Beyond the Hustle"></a>
     <nav aria-label="Main navigation"><a href="about.html">Our story</a><a href="#experiences">Experiences</a><a href="#people">Hosts</a><a href="faq.html">FAQs</a></nav>
     <details class="mobile-menu"><summary>Menu</summary><div class="mobile-menu-panel"><a href="about.html">Our story</a><a href="#experiences">Experiences</a><a href="#people">Hosts</a><a href="#voices">Voices</a><a href="faq.html">FAQs</a></div></details>
   </header>
-  <main id="top">
-    <!-- One drawn scene sits behind the hero and the story. The coral light is the guest; the other nine are the group.
-         To use a photo in the hero later, see the note at the top of assets/home.css. -->
-    <div class="journey" data-phase="0">
-      <div class="scene" aria-hidden="true">
-        <div class="sky sky-dawn"></div><div class="sky sky-day"></div><div class="sky sky-night"></div><div class="sky sky-morning"></div>
-        <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" focusable="false">
-          <defs><radialGradient id="warm"><stop offset="0" stop-color="#F46451" stop-opacity=".6"/><stop offset="1" stop-color="#F46451" stop-opacity="0"/></radialGradient><radialGradient id="pale"><stop offset="0" stop-color="#FFF6EC" stop-opacity=".5"/><stop offset="1" stop-color="#FFF6EC" stop-opacity="0"/></radialGradient></defs>
-          <g class="stars" fill="#fff"><circle cx="503" cy="175" r="1"/><circle cx="1497" cy="222" r="2"/><circle cx="337" cy="66" r="1"/><circle cx="60" cy="225" r="1.5"/><circle cx="140" cy="133" r="1.5"/><circle cx="586" cy="108" r="1"/><circle cx="556" cy="129" r="1"/><circle cx="1332" cy="153" r="1.5"/><circle cx="416" cy="104" r="1.5"/><circle cx="613" cy="341" r="1.5"/><circle cx="197" cy="330" r="1.5"/><circle cx="1395" cy="218" r="1"/><circle cx="384" cy="146" r="2"/><circle cx="593" cy="65" r="1.5"/><circle cx="34" cy="169" r="1.5"/><circle cx="1061" cy="119" r="2"/><circle cx="887" cy="326" r="1.5"/><circle cx="902" cy="251" r="1"/><circle cx="497" cy="176" r="1.5"/><circle cx="108" cy="61" r="1"/><circle cx="967" cy="340" r="1.5"/><circle cx="1082" cy="293" r="2"/><circle cx="1455" cy="195" r="1"/><circle cx="1399" cy="120" r="1"/><circle cx="865" cy="123" r="2"/><circle cx="585" cy="114" r="1.5"/><circle cx="912" cy="321" r="1.5"/><circle cx="1319" cy="305" r="1"/><circle cx="682" cy="71" r="1"/><circle cx="1470" cy="137" r="1.5"/><circle cx="1212" cy="335" r="1"/><circle cx="270" cy="189" r="1"/><circle cx="615" cy="255" r="1"/><circle cx="107" cy="202" r="1"/><circle cx="605" cy="396" r="1.5"/><circle cx="57" cy="185" r="1.5"/><circle cx="678" cy="98" r="2"/><circle cx="1290" cy="368" r="1"/><circle cx="620" cy="336" r="1"/><circle cx="929" cy="169" r="1"/><circle cx="532" cy="215" r="1"/><circle cx="698" cy="313" r="1"/><circle cx="764" cy="42" r="2"/><circle cx="367" cy="206" r="1.5"/><circle cx="614" cy="312" r="1"/><circle cx="919" cy="126" r="2"/><circle cx="445" cy="78" r="1"/><circle cx="147" cy="48" r="1"/><circle cx="1239" cy="366" r="1"/><circle cx="1262" cy="40" r="2"/><circle cx="1213" cy="147" r="1.5"/><circle cx="92" cy="82" r="1.5"/><circle cx="858" cy="353" r="1"/><circle cx="998" cy="123" r="1"/><circle cx="918" cy="230" r="2"/><circle cx="95" cy="132" r="2"/><circle cx="928" cy="147" r="2"/><circle cx="461" cy="275" r="1"/><circle cx="84" cy="38" r="1.5"/><circle cx="538" cy="144" r="1"/><circle cx="494" cy="233" r="1.5"/><circle cx="310" cy="186" r="1"/><circle cx="664" cy="309" r="1"/><circle cx="1186" cy="226" r="1"/><circle cx="1032" cy="218" r="1"/><circle cx="900" cy="127" r="1"/><circle cx="709" cy="171" r="2"/><circle cx="1335" cy="181" r="2"/><circle cx="1101" cy="130" r="1.5"/><circle cx="713" cy="220" r="2"/></g>
-          <g class="sun"><circle r="210" fill="url(#warm)"/><circle r="58"/></g>
-          <path class="r1" d="M0 470C120 430 190 350 300 372C420 396 470 300 600 330C720 356 790 440 910 420C1010 404 1060 452 1150 448C1260 442 1330 330 1440 318C1510 310 1560 340 1600 330V700H0Z"/>
-          <path class="r2" d="M0 540C140 470 240 500 350 455C470 408 560 480 680 500C800 520 880 560 1000 556C1130 552 1220 500 1330 440C1430 386 1520 430 1600 410V720H0Z"/>
-          <path class="r3" d="M0 560C100 540 220 590 360 575C520 556 640 610 800 625C980 640 1120 622 1260 575C1390 532 1500 540 1600 505V740H0Z"/>
-          <path class="water" d="M0 640H1600V900H0Z"/>
-          <g class="ripples" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M1010 672H1190M1050 690H1130M960 712H1080M1130 706H1260M700 684H860M1320 690H1450M480 706H600"/></g>
-          <path class="bank" d="M0 830C240 800 420 790 640 760C860 730 1040 722 1240 728C1400 733 1510 748 1600 742V900H0Z"/>
-          <g class="fire"><ellipse cx="1100" cy="800" rx="300" ry="170" fill="url(#warm)"/><path d="M1100 752C1122 782 1126 798 1119 812C1113 824 1087 824 1081 812C1076 800 1088 790 1087 776C1095 778 1100 766 1100 752Z" fill="#FFB49F"/></g>
-          <g class="links" fill="none" stroke="#fff" stroke-width="1.5" opacity="0"><path d="M1100 640L1010 560"/><path d="M1010 560L925 625"/><path d="M925 625L950 735"/><path d="M950 735L1040 790"/><path d="M1040 790L1130 745"/><path d="M1130 745L1215 800"/><path d="M1215 800L1285 700"/><path d="M1285 700L1235 590"/><path d="M1235 590L1140 530"/><path d="M1140 530L1100 640"/><path d="M1010 560L1215 800"/><path d="M950 735L1235 590"/><path d="M1100 640L1130 745"/><path d="M925 625L1285 700"/></g>
-          <g class="dot you"><circle r="34" fill="url(#warm)"/><circle r="7"/></g><g class="dot"><circle r="22" fill="url(#pale)"/><circle r="5.5"/></g><g class="dot"><circle r="22" fill="url(#pale)"/><circle r="5.5"/></g><g class="dot"><circle r="22" fill="url(#pale)"/><circle r="5.5"/></g><g class="dot"><circle r="22" fill="url(#pale)"/><circle r="5.5"/></g><g class="dot"><circle r="22" fill="url(#pale)"/><circle r="5.5"/></g><g class="dot"><circle r="22" fill="url(#pale)"/><circle r="5.5"/></g><g class="dot"><circle r="22" fill="url(#pale)"/><circle r="5.5"/></g><g class="dot"><circle r="22" fill="url(#pale)"/><circle r="5.5"/></g><g class="dot"><circle r="22" fill="url(#pale)"/><circle r="5.5"/></g>
-        </svg>
-      </div>
-      <section class="beat hero-beat">
-        <h1>Come alone.<br>Leave with your people.</h1>
-        <p>Wellness, food, play and good company, all in one place. We curate one-day meetups and weekend retreats for founders, freelancers and creators.</p>
-        <div class="actions"><a class="button light" href="#experiences">See where we’re going</a><a class="link" href="#story">See what it’s like</a></div>
-        <div class="next-up">
-          <a href="#pause-play"><span>Next up</span><strong>Pause &amp; Play</strong><span>Sat 16 January, New Delhi, ₹899</span></a>
-          <a href="#by-the-ganga"><span>Then</span><strong>By the Ganga</strong><span>20–21 February, Rishikesh, from ₹12,000</span></a>
-        </div>
-      </section>
-      <section class="beat" id="story">
-        <h2>First, you slow down</h2>
-        <p>Yoga as the day starts. Sound healing. A quiet hour by the river. On our retreats, wellness is part of the plan, not an add-on.</p>
-      </section>
-      <section class="beat">
-        <h2>Then you play</h2>
-        <p>Pickleball in the city, outdoor games in the hills. It’s hard to stay a stranger once you’ve been on the same team.</p>
-      </section>
-      <section class="beat">
-        <h2>Everyone ends up around the food</h2>
-        <p>Sandwiches by the court. Tea you’ve brewed yourself. Dinner next to a bonfire.</p>
-      </section>
-      <section class="beat">
-        <h2>And that’s the networking done</h2>
-        <p>By the time work comes up, you already like each other. The WhatsApp group keeps it going once you’re home.</p>
-      </section>
+  <main>
+    <span class="stop"></span>
+    <section class="card beat hero-beat" data-phase="0">
+    <div class="scene" aria-hidden="true">
+      <div class="sky sky-dawn"></div><div class="sky sky-day"></div><div class="sky sky-night"></div><div class="sky sky-morning"></div>
+      <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" focusable="false">
+        <defs><radialGradient id="warm"><stop offset="0" stop-color="#F46451" stop-opacity=".6"/><stop offset="1" stop-color="#F46451" stop-opacity="0"/></radialGradient><radialGradient id="pale"><stop offset="0" stop-color="#FFF6EC" stop-opacity=".5"/><stop offset="1" stop-color="#FFF6EC" stop-opacity="0"/></radialGradient></defs>
+        <g class="stars" fill="#fff"><circle cx="503" cy="175" r="1"/><circle cx="1497" cy="222" r="2"/><circle cx="337" cy="66" r="1"/><circle cx="60" cy="225" r="1.5"/><circle cx="140" cy="133" r="1.5"/><circle cx="586" cy="108" r="1"/><circle cx="556" cy="129" r="1"/><circle cx="1332" cy="153" r="1.5"/><circle cx="416" cy="104" r="1.5"/><circle cx="613" cy="341" r="1.5"/><circle cx="197" cy="330" r="1.5"/><circle cx="1395" cy="218" r="1"/><circle cx="384" cy="146" r="2"/><circle cx="593" cy="65" r="1.5"/><circle cx="34" cy="169" r="1.5"/><circle cx="1061" cy="119" r="2"/><circle cx="887" cy="326" r="1.5"/><circle cx="902" cy="251" r="1"/><circle cx="497" cy="176" r="1.5"/><circle cx="108" cy="61" r="1"/><circle cx="967" cy="340" r="1.5"/><circle cx="1082" cy="293" r="2"/><circle cx="1455" cy="195" r="1"/><circle cx="1399" cy="120" r="1"/><circle cx="865" cy="123" r="2"/><circle cx="585" cy="114" r="1.5"/><circle cx="912" cy="321" r="1.5"/><circle cx="1319" cy="305" r="1"/><circle cx="682" cy="71" r="1"/><circle cx="1470" cy="137" r="1.5"/><circle cx="1212" cy="335" r="1"/><circle cx="270" cy="189" r="1"/><circle cx="615" cy="255" r="1"/><circle cx="107" cy="202" r="1"/><circle cx="605" cy="396" r="1.5"/><circle cx="57" cy="185" r="1.5"/><circle cx="678" cy="98" r="2"/><circle cx="1290" cy="368" r="1"/><circle cx="620" cy="336" r="1"/><circle cx="929" cy="169" r="1"/><circle cx="532" cy="215" r="1"/><circle cx="698" cy="313" r="1"/><circle cx="764" cy="42" r="2"/><circle cx="367" cy="206" r="1.5"/><circle cx="614" cy="312" r="1"/><circle cx="919" cy="126" r="2"/><circle cx="445" cy="78" r="1"/><circle cx="147" cy="48" r="1"/><circle cx="1239" cy="366" r="1"/><circle cx="1262" cy="40" r="2"/><circle cx="1213" cy="147" r="1.5"/><circle cx="92" cy="82" r="1.5"/><circle cx="858" cy="353" r="1"/><circle cx="998" cy="123" r="1"/><circle cx="918" cy="230" r="2"/><circle cx="95" cy="132" r="2"/><circle cx="928" cy="147" r="2"/><circle cx="461" cy="275" r="1"/><circle cx="84" cy="38" r="1.5"/><circle cx="538" cy="144" r="1"/><circle cx="494" cy="233" r="1.5"/><circle cx="310" cy="186" r="1"/><circle cx="664" cy="309" r="1"/><circle cx="1186" cy="226" r="1"/><circle cx="1032" cy="218" r="1"/><circle cx="900" cy="127" r="1"/><circle cx="709" cy="171" r="2"/><circle cx="1335" cy="181" r="2"/><circle cx="1101" cy="130" r="1.5"/><circle cx="713" cy="220" r="2"/></g>
+        <g class="sun"><circle r="210" fill="url(#warm)"/><circle r="58"/></g>
+        <path class="r1" d="M0 470C120 430 190 350 300 372C420 396 470 300 600 330C720 356 790 440 910 420C1010 404 1060 452 1150 448C1260 442 1330 330 1440 318C1510 310 1560 340 1600 330V700H0Z"/>
+        <path class="r2" d="M0 540C140 470 240 500 350 455C470 408 560 480 680 500C800 520 880 560 1000 556C1130 552 1220 500 1330 440C1430 386 1520 430 1600 410V720H0Z"/>
+        <path class="r3" d="M0 560C100 540 220 590 360 575C520 556 640 610 800 625C980 640 1120 622 1260 575C1390 532 1500 540 1600 505V740H0Z"/>
+        <path class="water" d="M0 640H1600V900H0Z"/>
+        <g class="ripples" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M1010 672H1190M1050 690H1130M960 712H1080M1130 706H1260M700 684H860M1320 690H1450M480 706H600"/></g>
+        <path class="bank" d="M0 830C240 800 420 790 640 760C860 730 1040 722 1240 728C1400 733 1510 748 1600 742V900H0Z"/>
+        <g class="fire"><ellipse cx="1100" cy="800" rx="300" ry="170" fill="url(#warm)"/><path d="M1100 752C1122 782 1126 798 1119 812C1113 824 1087 824 1081 812C1076 800 1088 790 1087 776C1095 778 1100 766 1100 752Z" fill="#FFB49F"/></g>
+        <g class="links" fill="none" stroke="#fff" stroke-width="1.5" opacity="0"><path d="M1100 640L1010 560"/><path d="M1010 560L925 625"/><path d="M925 625L950 735"/><path d="M950 735L1040 790"/><path d="M1040 790L1130 745"/><path d="M1130 745L1215 800"/><path d="M1215 800L1285 700"/><path d="M1285 700L1235 590"/><path d="M1235 590L1140 530"/><path d="M1140 530L1100 640"/><path d="M1010 560L1215 800"/><path d="M950 735L1235 590"/><path d="M1100 640L1130 745"/><path d="M925 625L1285 700"/></g>
+        <g class="dot you"><circle r="34" fill="url(#warm)"/><circle r="7"/></g><g class="dot"><circle r="22" fill="url(#pale)"/><circle r="5.5"/></g><g class="dot"><circle r="22" fill="url(#pale)"/><circle r="5.5"/></g><g class="dot"><circle r="22" fill="url(#pale)"/><circle r="5.5"/></g><g class="dot"><circle r="22" fill="url(#pale)"/><circle r="5.5"/></g><g class="dot"><circle r="22" fill="url(#pale)"/><circle r="5.5"/></g><g class="dot"><circle r="22" fill="url(#pale)"/><circle r="5.5"/></g><g class="dot"><circle r="22" fill="url(#pale)"/><circle r="5.5"/></g><g class="dot"><circle r="22" fill="url(#pale)"/><circle r="5.5"/></g><g class="dot"><circle r="22" fill="url(#pale)"/><circle r="5.5"/></g>
+      </svg>
     </div>
-
-    <section id="experiences" class="events">
-      <div class="events-head"><h2>Take a day, or take the weekend</h2><p>Two on the calendar. Both bring all four together: wellness, play, food and people.</p></div>
-
-      <article class="event event-day" id="pause-play">
-        <img src="assets/pause-play-court.svg" loading="lazy" alt="Illustration of a coral pickleball paddle on a blue court">
-        <div class="event-copy">
-          <p class="event-date">16 January</p>
-          <h3>Pause &amp; Play</h3>
-          <p class="event-line">One day in New Delhi. Pick up a paddle, meet an investor, stay for the conversation.</p>
-          <dl>
-            <div><dt>Wellness</dt><dd>A day of movement, away from your desk</dd></div>
-            <div><dt>Play</dt><dd>Pickleball</dd></div>
-            <div><dt>Food</dt><dd>Sandwiches and drinks</dd></div>
-            <div><dt>People</dt><dd>An investor guest, and others building something</dd></div>
-          </dl>
-          <div class="event-foot"><p><strong>₹899</strong>per person</p><p><strong>11 am</strong>Saturday, venue to be announced</p></div>
-          <a class="button" href="experience-pause-play.html">See Pause &amp; Play</a>
-        </div>
-      </article>
-
-      <article class="event event-retreat" id="by-the-ganga">
-        <img src="assets/ganga-morning.svg" loading="lazy" alt="A person sitting on a rock beside the Ganga as morning light comes over the hills">
-        <div class="event-copy">
-          <p class="event-date">20–21 February</p>
-          <h3>By the Ganga</h3>
-          <p class="event-line">A weekend in Rishikesh for ten people, at a boutique property on the riverbank.</p>
-          <dl>
-            <div><dt>Wellness</dt><dd>Yoga, sound healing and riverside meditation</dd></div>
-            <div><dt>Play</dt><dd>Outdoor games and a bonfire</dd></div>
-            <div><dt>Food</dt><dd>All meals, high teas and a brew-your-own-tea session</dd></div>
-            <div><dt>People</dt><dd>Workshops on goals, content and storytelling</dd></div>
-          </dl>
-          <div class="event-foot"><p><strong>₹12,000</strong>shared room</p><p><strong>₹14,000</strong>private room</p><p><strong>Travel included</strong>from Delhi NCR and back</p></div>
-          <a class="button light" href="experience-rishikesh.html">See By the Ganga</a>
-        </div>
-      </article>
-      <p class="events-more">More experiences are taking shape. <a href="experiences.html">Compare dates and formats</a></p>
+      <h1>Come alone.<br>Leave with your people.</h1>
+      <p>Wellness, food, play and good company, all in one place. We curate one-day meetups and weekend retreats for founders, freelancers and creators.</p>
+      <div class="actions"><a class="button light" href="#experiences">See where we’re going</a><a class="link" href="#story">See what it’s like</a></div>
+      <div class="next-up">
+        <a href="#pause-play"><span>Next up</span><strong>Pause &amp; Play</strong><span>Sat 16 January, New Delhi, ₹899</span></a>
+        <a href="#by-the-ganga"><span>Then</span><strong>By the Ganga</strong><span>20–21 February, Rishikesh, from ₹12,000</span></a>
+      </div>
     </section>
-
-    <section class="section hosts" id="people">
+    <span class="stop" id="story"></span>
+    <section class="card beat" data-phase="1">
+      <h2>First, you slow down</h2>
+      <p>Yoga as the day starts. Sound healing. A quiet hour by the river. On our retreats, wellness is part of the plan, not an add-on.</p>
+    </section>
+    <span class="stop"></span>
+    <section class="card beat" data-phase="2">
+      <h2>Then you play</h2>
+      <p>Pickleball in the city, outdoor games in the hills. It’s hard to stay a stranger once you’ve been on the same team.</p>
+    </section>
+    <span class="stop"></span>
+    <section class="card beat" data-phase="3">
+      <h2>Everyone ends up around the food</h2>
+      <p>Sandwiches by the court. Tea you’ve brewed yourself. Dinner next to a bonfire.</p>
+    </section>
+    <span class="stop"></span>
+    <section class="card beat" data-phase="4">
+      <h2>And that’s the networking done</h2>
+      <p>By the time work comes up, you already like each other. The WhatsApp group keeps it going once you’re home.</p>
+    </section>
+    <span id="experiences"></span>
+    <span class="stop" id="pause-play"></span>
+    <article class="card event event-day">
+      <img src="assets/pause-play-court.svg" loading="lazy" alt="Illustration of a coral pickleball paddle on a blue court">
+      <div class="event-copy">
+        <p class="event-kind">Take a day</p>
+        <p class="event-date">16 January</p>
+        <h2>Pause &amp; Play</h2>
+        <p class="event-line">One day in New Delhi. Pick up a paddle, meet an investor, stay for the conversation.</p>
+        <dl>
+          <div><dt>Wellness</dt><dd>A day of movement, away from your desk</dd></div>
+          <div><dt>Play</dt><dd>Pickleball</dd></div>
+          <div><dt>Food</dt><dd>Sandwiches and drinks</dd></div>
+          <div><dt>People</dt><dd>An investor guest, and others building something</dd></div>
+        </dl>
+        <div class="event-foot"><p><strong>₹899</strong>per person</p><p><strong>11 am</strong>Saturday, venue to be announced</p></div>
+        <a class="button" href="experience-pause-play.html">See Pause &amp; Play</a>
+      </div>
+    </article>
+    <span class="stop" id="by-the-ganga"></span>
+    <article class="card event event-retreat">
+      <img src="assets/ganga-morning.svg" loading="lazy" alt="A person sitting on a rock beside the Ganga as morning light comes over the hills">
+      <div class="event-copy">
+        <p class="event-kind">Or take the weekend</p>
+        <p class="event-date">20–21 February</p>
+        <h2>By the Ganga</h2>
+        <p class="event-line">A weekend in Rishikesh for ten people, at a boutique property on the riverbank.</p>
+        <dl>
+          <div><dt>Wellness</dt><dd>Yoga, sound healing and riverside meditation</dd></div>
+          <div><dt>Play</dt><dd>Outdoor games and a bonfire</dd></div>
+          <div><dt>Food</dt><dd>All meals, high teas and a brew-your-own-tea session</dd></div>
+          <div><dt>People</dt><dd>Workshops on goals, content and storytelling</dd></div>
+        </dl>
+        <div class="event-foot"><p><strong>₹12,000</strong>shared room</p><p><strong>₹14,000</strong>private room</p><p><strong>Travel included</strong>from Delhi NCR and back</p></div>
+        <div class="actions"><a class="button light" href="experience-rishikesh.html">See By the Ganga</a><a class="link" href="experiences.html">Compare all dates</a></div>
+      </div>
+    </article>
+    <span class="stop" id="people"></span>
+    <section class="card section hosts">
       <div class="hosts-copy">
         <h2>It started with two friends and a “why not?”</h2>
         <p>We both love to travel. We both love creating experiences. So we thought: why not bring it together for the right people?</p>
@@ -115,8 +117,8 @@
       </div>
       <div class="partners"><p>We work with</p><div><img src="assets/farmtocups-transparent.png" loading="lazy" alt="Farm to Cups"><span>Experience partner</span></div><div><img src="assets/i-know-a-spot-transparent.png" loading="lazy" alt="I Know a Spot"><span>Tour partner</span></div></div>
     </section>
-
-    <section class="section words" id="voices">
+    <span class="stop" id="voices"></span>
+    <section class="card section words">
       <h2>From people who know our work</h2>
       <div class="words-list">
         <figure class="words-main"><blockquote>“Vasishta helped us turn our big ambitions for College Cart into clear goals and practical next steps. His mentoring gave us direction we could act on and helped us build momentum.”</blockquote><figcaption><b>Mahi</b>Founder, College Cart</figcaption></figure>
@@ -124,7 +126,8 @@
         <figure><blockquote>“Vasishta’s workshop and systems helped me grow from one client to five in under six months. I came away with a process I could repeat as my freelance work grew.”</blockquote><figcaption><b>Shashi</b>Tech freelancer</figcaption></figure>
       </div>
     </section>
-    <section class="section" id="care">
+    <span class="stop" id="care"></span>
+    <section class="card section">
       <h2>What we take care of</h2>
       <ol class="care-list">
         <li><h3>Before you join</h3><p>You see the format, dates, price and what’s included up front. If something isn’t clear, you can message Seema directly.</p></li>
@@ -133,12 +136,14 @@
       </ol>
     </section>
   </main>
-  <footer class="footer" id="contact">
+    <span class="stop" id="contact"></span>
+  <footer class="card footer">
     <h2>There’s a place for you in the group.</h2>
     <p>Pick an experience, or ask Seema anything first.</p>
     <div class="actions"><a class="button" href="#experiences">See where we’re going</a><a class="link" href="https://wa.me/918826134311" target="_blank" rel="noopener">WhatsApp Seema</a></div>
     <div class="footer-meta"><a class="footer-wordmark" href="#top"><img src="assets/wordmark-ink.svg" alt="Beyond the Hustle"></a><a href="about.html">Our story</a><a href="faq.html">FAQs</a><span>Curated in Delhi NCR</span></div>
   </footer>
+  </div>
   <script src="assets/home.js"></script>
 </body>
 </html>
