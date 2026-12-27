@@ -15,7 +15,6 @@ beforeEach(() => {
   process.env.RETREAT_GOOGLE_SERVICE_ACCOUNT = JSON.stringify({ client_email: 'test@example.com', private_key: privateKey });
   process.env.RESEND_API_KEY = 'test';
   process.env.RETREAT_FROM_EMAIL = 'test@example.com';
-  delete process.env.REQUEST_ALERT_EMAIL;
 });
 console.error = () => {};
 globalThis.fetch = async (url, options = {}) => {
@@ -58,6 +57,7 @@ test('saves a retreat request in the sheet’s column order', async () => {
 
 test('each experience gets its own receipt', async () => {
   await post(day()); await post(ganga());
+  emails = emails.filter(e => e.to[0] === 't@example.com');
   assert.equal(rows[0][16], 'Pause & Play, 16 January 2027');
   assert.match(emails[0].text, /Pause & Play in New Delhi/);
   assert.doesNotMatch(emails[0].text, /Ganga|Rishikesh|QR/);
@@ -77,7 +77,6 @@ test('trying again never adds a second row', async () => {
 });
 
 test('tells the hosts about each saved request, and only saved ones', async () => {
-  process.env.REQUEST_ALERT_EMAIL = 'hosts@example.com';
   const body = { ...ganga(), name: 'Test\nPerson' };
   sheetUp = false;
   await post(body);
@@ -85,7 +84,7 @@ test('tells the hosts about each saved request, and only saved ones', async () =
   sheetUp = true;
   assert.equal((await post(body)).data.receiptAccepted, true);
   assert.equal(emails.length, 2);
-  const alert = emails.find(e => e.to[0] === 'hosts@example.com');
+  const alert = emails.find(e => e.to[0] === 'hello@vasishtachary.com');
   assert.equal(alert.subject, 'New request for By the Ganga: Test Person');
   assert.equal(alert.reply_to, 't@example.com');
   assert.match(alert.text, /https:\/\/wa\.me\/919876543210\n/);

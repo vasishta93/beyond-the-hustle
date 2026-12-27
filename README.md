@@ -36,7 +36,8 @@ It needs these Vercel project environment variables. Never commit their values.
 - `RETREAT_SHEET_TAB_ID` — optional, only if the sheet's tab changes
 - `BLOB_READ_WRITE_TOKEN` — for the backup
 - `RESEND_API_KEY` and `RETREAT_FROM_EMAIL` — for the receipt and the alert
-- `REQUEST_ALERT_EMAIL` — where new request alerts go. Without it, no alert is sent.
+
+New request alerts go to the address set in `api/apply.js`.
 
 The function writes to columns A to R in the order set in `lib/applications-sheet.js`. Update that file if the sheet's columns move.
 

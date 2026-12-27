@@ -36,9 +36,9 @@ const sendReceipt = record => sendEmail('receipt', record.requestId, {
   text: `Hi there,\n\n${events[record.event].receipt}\n\nIf you have a question, message Seema on WhatsApp: https://wa.me/918826134311\n\nWarmly,\nSeema and Vasishta\nBeyond the Hustle`
 });
 
-// Tells the hosts someone is waiting. The address is a private setting because this code is public.
-async function sendAlert(record) {
-  if (!process.env.REQUEST_ALERT_EMAIL) return false;
+// Tells the hosts someone is waiting.
+const alertAddress = 'hello@vasishtachary.com';
+function sendAlert(record) {
   const event = events[record.event];
   const lines = [
     `Experience: ${event.name}`,
@@ -54,7 +54,7 @@ async function sendAlert(record) {
     record.heard && `Heard from: ${record.heard}`
   ].filter(Boolean);
   return sendEmail('alert', record.requestId, {
-    to: [process.env.REQUEST_ALERT_EMAIL],
+    to: [alertAddress],
     reply_to: record.email,
     subject: `New request for ${event.name.split(',')[0]}: ${record.name.replace(/\s+/g, ' ')}`,
     text: `${lines.join('\n')}\n\nThis is saved in the applications sheet. They’re expecting the next step from you on WhatsApp.`
