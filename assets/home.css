@@ -45,6 +45,22 @@ html{scroll-snap-type:y mandatory}
 .next-up strong{font:400 24px/1.2 var(--serif)}
 .next-up a:hover strong{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
 
+/* Testimonials: one lead quote, two beside each other below it */
+.card.words{grid-template-columns:1fr;gap:clamp(24px,5vh,56px)}
+.card.words h2{max-width:none}
+.words-list{display:grid;grid-template-columns:1fr 1fr;gap:clamp(22px,4vh,44px) clamp(28px,5vw,80px)}
+.words-list figure,.words-list figure:last-child{margin:0;padding:clamp(18px,3.4vh,34px) 0 0;border:0;border-top:1px solid #BFCBD2}
+.words-list .words-main{grid-column:1/-1}
+.words-list .words-main blockquote{max-width:30em;text-wrap:pretty;font-size:clamp(27px,2.9vw,42px)}
+@media(max-width:620px){
+.card.words{padding-block:28px;gap:18px}
+.card.words h2{font-size:32px}
+.words-list{grid-template-columns:1fr;gap:16px}
+.words-list figure,.words-list figure:last-child{padding-top:14px}
+.words-list blockquote{font-size:17px;line-height:1.35}.words-list .words-main blockquote{font-size:22px;line-height:1.22;letter-spacing:-.02em}
+.words-list figcaption{margin-top:8px}.words-list figcaption b{display:inline;font-size:15px;margin-right:8px}
+}
+
 /* Events: one full card each */
 .event-kind{font:400 clamp(22px,2vw,30px)/1.2 var(--serif);margin:0 0 10px}
 .event-copy{align-self:center;padding:clamp(40px,4.4vw,76px) var(--gutter)}
