@@ -11,7 +11,7 @@
 5. Add or remove schedule rows, host cards, price options and FAQ `<details>` blocks as needed.
 6. Use only confirmed logistics, accessibility, food, safety, refund and payment information. If a detail is unresolved, remove the claim or state clearly that it is being confirmed.
 7. Set `{{INTEREST_FORM_URL}}` to the correct form URL. The page appends tracking parameters such as `?src=event-hero`; if your form URL already has query parameters, change those links to use `&src=`.
-8. Add the experience to the comparison on both `index.html` and `experiences.html`.
+8. Add the experience to the event sections and the “Next up” strip on `index.html`, and to the comparison on `experiences.html`.
 
 ## Main placeholders
 
