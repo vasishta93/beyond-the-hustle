@@ -1,0 +1,65 @@
+{
+  "index": {
+    "footer": {
+      "heading": "Find the experience that feels right for you.",
+      "url": "experiences.html",
+      "external": "",
+      "label": "Explore dates",
+      "note": "Curated in Delhi NCR · shared across places"
+    }
+  },
+  "about": {
+    "footer": {
+      "heading": "Find the experience that feels right for you.",
+      "url": "experiences.html",
+      "external": "",
+      "label": "Explore experiences",
+      "note": "Curated in Delhi NCR · shared across places"
+    }
+  },
+  "experiences": {
+    "footer": {
+      "heading": "Find the experience that feels right for you.",
+      "url": "experiences.html",
+      "external": "",
+      "label": "Explore experiences",
+      "note": "Curated in Delhi NCR · shared across places"
+    }
+  },
+  "faq": {
+    "footer": {
+      "heading": "Find the experience that feels right for you.",
+      "url": "experiences.html",
+      "external": "",
+      "label": "Explore experiences",
+      "note": "Curated in Delhi NCR · shared across places"
+    }
+  },
+  "experience-pause-play": {
+    "footer": {
+      "heading": "Make a little room to play.",
+      "url": "https://wa.me/918826134311?text=Hi%20Seema%2C%20I%E2%80%99d%20like%20details%20about%20Pause%20%26%20Play",
+      "external": "target=\"_blank\" rel=\"noopener noreferrer\"",
+      "label": "Ask Seema",
+      "note": "Curated in Delhi NCR · shared across places"
+    }
+  },
+  "experience-rishikesh": {
+    "footer": {
+      "heading": "Bring the idea you can’t stop thinking about.",
+      "url": "https://beyondthehustle.live/interest.html?src=event-final",
+      "external": "target=\"_blank\" rel=\"noopener noreferrer\"",
+      "label": "Request your spot",
+      "note": "Curated in Delhi NCR · shared across places"
+    }
+  },
+  "experience-template": {
+    "footer": {
+      "heading": "{{CLOSING_CTA_LINE}}",
+      "url": "{{INTEREST_FORM_URL}}?src=event-final",
+      "external": "target=\"_blank\" rel=\"noopener noreferrer\"",
+      "label": "Request your spot",
+      "note": "Curated in Delhi NCR · shared across places"
+    }
+  }
+}

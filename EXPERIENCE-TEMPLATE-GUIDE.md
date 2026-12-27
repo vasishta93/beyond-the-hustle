@@ -1,3 +1,5 @@
+> Source templates now live in `src/pages/`. Edit there, then run `npm run stories`. See [the design-system graph](design-system/GRAPH.md) first.
+
 # Beyond the Hustle experience page template
 
 `experience-template.html` is the reusable, single-file page template. Duplicate it for each new experience and replace every `{{PLACEHOLDER}}` token with the event's confirmed details. The visual system and responsive layout are already included, so each page stays consistent with the main site.

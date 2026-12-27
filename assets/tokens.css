@@ -1,0 +1,21 @@
+/* Shared brand and semantic tokens. Change here before component styles. */
+:root {
+--ink:#073D60;
+  --paper:#FAF9F6;
+  --white:#fff;
+  --line:#C8D2D8;
+  --muted:#5E7482;
+  --orange:#F46451;
+  --gutter:clamp(22px,5.2vw,82px);
+  --serif:Georgia,'Times New Roman',serif;
+  --sans:Arial,Helvetica,sans-serif;
+  --blue:var(--ink);
+  --coral:var(--orange);
+  --text:#253d4b;
+  --action:#AE392B;
+  --space-1:8px;
+  --space-2:16px;
+  --space-3:24px;
+  --space-4:40px;
+  --radius-control:6px;
+}

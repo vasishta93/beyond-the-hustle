@@ -1,0 +1,13 @@
+{
+  "name": "beyond-the-hustle-website",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "stories": "npm run build && node scripts/stories.mjs",
+    "baseline": "npm run build && node scripts/stories.mjs --baseline",
+    "check": "node scripts/check.mjs",
+    "dev": "python3 -m http.server 4173 --bind 127.0.0.1"
+  },
+  "engines": { "node": ">=20" }
+}

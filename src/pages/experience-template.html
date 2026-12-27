@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{{EXPERIENCE_NAME}} — {{SHORT_DESCRIPTION}}">
+  <title>{{EXPERIENCE_NAME}} · {{LOCATION}}</title>
+  <link rel="stylesheet" href="assets/tokens.css">
+<link rel="stylesheet" href="assets/org.css">
+<link rel="stylesheet" href="assets/event.css">
+</head>
+<body class="event-page" id="top">
+  <!-- component:header -->
+  <main id="main">
+    <section class="hero">
+      <img class="hero-photo" src="{{HERO_IMAGE_PATH}}" alt="{{HERO_IMAGE_ALT_TEXT}}">
+      <span class="hero-index">A Beyond the Hustle experience</span>
+      <div class="hero-inner">
+        <span class="eyebrow">{{HERO_EYEBROW}}</span>
+        <h1>{{HERO_TITLE_LINE_1}}<br>{{HERO_TITLE_LINE_2}}</h1>
+        <p class="hero-deck">{{HERO_DESCRIPTION}}</p>
+        <p class="hero-meta"><span>{{DATE_RANGE}}</span><span>{{LOCATION}}</span><span>{{GROUP_SIZE}}</span><span>{{DURATION}}</span></p>
+        <div class="hero-action"><div class="price-tag"><strong>From {{STARTING_PRICE}}</strong><span>Per person</span></div><a class="button" href="{{INTEREST_FORM_URL}}?src=event-hero" target="_blank" rel="noopener noreferrer">Request your spot</a></div>
+        <p class="hero-note">{{HERO_CTA_NOTE}}</p>
+      </div>
+    </section>
+    <section class="quickfacts" id="included" aria-label="What's included">
+      <div class="quickfact"><small>Travel together</small><strong>{{INCLUSION_1}}</strong></div>
+      <div class="quickfact"><small>Stay</small><strong>{{INCLUSION_2}}</strong></div>
+      <div class="quickfact"><small>At the table</small><strong>{{INCLUSION_3}}</strong></div>
+      <div class="quickfact"><small>Time together</small><strong>{{INCLUSION_4}}</strong></div>
+    </section>
+    <section class="section" id="about">
+      <div class="intro-grid"><div><span class="section-label">A small group, on purpose</span><h2>{{INTRO_HEADING}}</h2></div><div class="intro-copy"><p>{{INTRO_DESCRIPTION}}</p><div class="fit-columns"><article><h3>You’ll feel at home if</h3><p>{{WHO_ITS_FOR}}</p></article><article><h3>This may not be your experience if</h3><p>{{WHO_ITS_NOT_FOR}}</p></article></div></div></div>
+    </section>
+    <!-- Duplicate/remove schedule rows as needed; each event can use a different format. -->
+    <section class="section agenda" id="agenda">
+      <div class="agenda-header"><div><span class="section-label">The experience</span><h2 class="section-title">{{AGENDA_HEADING}}</h2></div><p>{{AGENDA_INTRO}}</p></div>
+      <div class="days">
+        <article class="day"><div class="day-heading"><h3>{{DAY_1_NAME}}</h3><span>{{DAY_1_DATE}}</span></div><ol class="schedule">
+          <li><time>{{DAY_1_TIME_1}}</time><div><strong>{{DAY_1_ACTIVITY_1}}</strong><p>{{DAY_1_DETAIL_1}}</p></div></li>
+          <li><time>{{DAY_1_TIME_2}}</time><div><strong>{{DAY_1_ACTIVITY_2}}</strong><p>{{DAY_1_DETAIL_2}}</p></div></li>
+          <li><time>{{DAY_1_TIME_3}}</time><div><strong>{{DAY_1_ACTIVITY_3}}</strong><p>{{DAY_1_DETAIL_3}}</p></div></li>
+          <li><time>{{DAY_1_TIME_4}}</time><div><strong>{{DAY_1_ACTIVITY_4}}</strong><p>{{DAY_1_DETAIL_4}}</p></div></li>
+        </ol></article>
+        <article class="day"><div class="day-heading"><h3>{{DAY_2_NAME}}</h3><span>{{DAY_2_DATE}}</span></div><ul class="day-two-list">
+          <li><small>{{DAY_2_CATEGORY_1}}</small>{{DAY_2_ACTIVITY_1}}</li>
+          <li><small>{{DAY_2_CATEGORY_2}}</small>{{DAY_2_ACTIVITY_2}}</li>
+          <li><small>{{DAY_2_CATEGORY_3}}</small>{{DAY_2_ACTIVITY_3}}</li>
+          <li><small>{{DAY_2_CATEGORY_4}}</small>{{DAY_2_ACTIVITY_4}}</li>
+          <li><small>{{DAY_2_CATEGORY_5}}</small>{{DAY_2_ACTIVITY_5}}</li>
+        </ul><p class="departure"><strong>{{DEPARTURE_HEADLINE}}</strong><br>{{DEPARTURE_DETAILS}}</p></article>
+      </div>
+    </section>
+    <!-- Copy a host article for more people; update image, alt text, role and bio together. -->
+    <section class="section" id="hosts">
+      <div class="hosts"><div class="hosts-intro"><span class="section-label">The people behind it</span><h2>{{HOSTS_HEADING}}</h2><p>{{HOSTS_INTRO}}</p></div><div class="host-list">
+        <article class="host"><img src="{{HOST_1_IMAGE_PATH}}" alt="{{HOST_1_IMAGE_ALT}}"><div><h3>{{HOST_1_NAME}}</h3><span class="role">{{HOST_1_ROLE}}</span></div><p>{{HOST_1_BIO}}</p></article>
+        <article class="host"><img src="{{HOST_2_IMAGE_PATH}}" alt="{{HOST_2_IMAGE_ALT}}"><div><h3>{{HOST_2_NAME}}</h3><span class="role">{{HOST_2_ROLE}}</span></div><p>{{HOST_2_BIO}}</p></article>
+        <article class="host"><img src="{{HOST_3_IMAGE_PATH}}" alt="{{HOST_3_IMAGE_ALT}}"><div><h3>{{HOST_3_NAME}}</h3><span class="role">{{HOST_3_ROLE}}</span></div><p>{{HOST_3_BIO}}</p></article>
+      </div></div>
+    </section>
+    <section class="section stay" id="stay">
+      <div class="stay-grid"><div class="stay-copy"><span class="section-label">Stay and price</span><h2>{{STAY_HEADING}}</h2><p>{{STAY_DESCRIPTION}}</p><div class="room-prices"><article class="room"><small>{{OPTION_1_NAME}}</small><strong>{{OPTION_1_PRICE}}</strong><p>{{OPTION_1_NOTE}}</p></article><article class="room"><small>{{OPTION_2_NAME}}</small><strong>{{OPTION_2_PRICE}}</strong><p>{{OPTION_2_NOTE}}</p></article></div><p class="include-title">Included in both options</p><ul class="included"><li>{{INCLUSION_1}}</li><li>{{INCLUSION_2}}</li><li>{{INCLUSION_3}}</li><li>{{INCLUSION_4}}</li></ul></div><div class="stay-image"><img src="{{STAY_IMAGE_PATH}}" alt="{{STAY_IMAGE_ALT_TEXT}}"><span>{{STAY_IMAGE_CAPTION}}</span></div></div>
+    </section>
+    <section class="section" id="booking">
+      <div class="booking"><div class="booking-copy"><span class="section-label">Booking and refunds</span><h2>{{BOOKING_HEADING}}</h2><p>{{BOOKING_PROCESS}}</p><a class="button" href="{{INTEREST_FORM_URL}}?src=event-booking" target="_blank" rel="noopener noreferrer">{{CTA_LABEL}}</a></div><div class="refunds"><div class="refund-row"><strong>{{REFUND_RULE_1_TITLE}}</strong><p>{{REFUND_RULE_1_DETAILS}}</p></div><div class="refund-row"><strong>{{REFUND_RULE_2_TITLE}}</strong><p>{{REFUND_RULE_2_DETAILS}}</p></div><div class="refund-row"><strong>{{REFUND_RULE_3_TITLE}}</strong><p>{{REFUND_RULE_3_DETAILS}}</p></div></div></div>
+    </section>
+    <!-- Add/remove details blocks to fit this experience. Avoid publishing unconfirmed details as facts. -->
+    <section class="section faq" id="faq">
+      <div class="faq-head"><div><span class="section-label">Before you decide</span><h2>Good to know</h2></div><p>{{FAQ_HELP_TEXT}}</p></div>
+      <div class="faq-list">
+        <details><summary>{{FAQ_QUESTION_1}}</summary><p>{{FAQ_ANSWER_1}}</p></details>
+        <details><summary>{{FAQ_QUESTION_2}}</summary><p>{{FAQ_ANSWER_2}}</p></details>
+        <details><summary>{{FAQ_QUESTION_3}}</summary><p>{{FAQ_ANSWER_3}}</p></details>
+        <details><summary>{{FAQ_QUESTION_4}}</summary><p>{{FAQ_ANSWER_4}}</p></details>
+      </div>
+    </section>
+  </main>
+  <!-- component:footer -->
+</body>
+</html>

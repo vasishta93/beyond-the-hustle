@@ -1,0 +1,24 @@
+{
+  "commit": "9ec78f9eb77a4b44510f82f364298ef34542805a",
+  "files": {
+    ".gitignore": "d66c1583011ef810133c9381a7c138302415710acdad86cc11cdf15e8d7d3f0d",
+    "EXPERIENCE-TEMPLATE-GUIDE.md": "14a982c14a9360c9b58a79d4cae8c018570f18bc069c5de9d6ba373a53637a88",
+    "README.md": "ae6f4c784ef141907efe2216ab249cf1a71739ba6ebb7f9ef5d525298eec718c",
+    "about.html": "798bba8a2dec1fabb28648b1e46596b7eeec1d121b4f0a3ead7424ff22148a4f",
+    "assets/farmtocups-transparent.png": "ec32fc04e9333f6dfd5f09f8ed340df9c8e832e2f030173cb4bfcee0de939adb",
+    "assets/ganga-morning.svg": "66c975b5b351d13eac8a59c0da07583342ee15722bc36795b9b3ef79d8145540",
+    "assets/i-know-a-spot-transparent.png": "59736ed1be8ce72bee655b8b38d07ceed277b3cba8ea74bec0581706838e344e",
+    "assets/org.css": "bdbc6ebb38019e2a4669976aa8c783466e30359c6abd30ec8ef3908712033bc8",
+    "assets/pause-play-court.svg": "66407648eba1cec9a076e97ba6c1cabd063d488e36e013cef4f4e41ceb44ce15",
+    "assets/sandeep-motwani.jpg": "e3d8bdfc23838954dceb4a6983c32123f9712d6a00acda7263480a230b808c88",
+    "assets/seema-lalwani.jpg": "8bb87153f7d544da9b4b41f6f630cbb2ed2703fac5df8aed61111e64ca9f7d46",
+    "assets/vasishta.jpg": "3f8ec995d1b7852550985e6b807270b7d9931d717905cf1b5de9c44ee0230b41",
+    "assets/wordmark.svg": "e2bbd1937bddf3a7e35bef16ffff83e38d7234dd45dd1a68794f49c0183a49bc",
+    "experience-pause-play.html": "d72d3c9af9715228a6e83fdb589c88e9209cc78793c264396692a7412e0cadd2",
+    "experience-rishikesh.html": "8a659d80f0897d3a4404531eb48578250f4858ede742f2f92c697c45d254d3c0",
+    "experience-template.html": "daa0018dcd0edb28d4bcfcfb02de4fa075cb13b58e4124303fc6ef6fab0a474a",
+    "experiences.html": "c64c02ee1f6c5ae597968122f178aaa1f5c8fdcbf6bce7951e81dca43e71b718",
+    "faq.html": "7e3bb571ef4db1931ff92d3ae2a2bfdbd18964358a4985478b8705bf9f9f0f89",
+    "index.html": "7c4c1e0b44b04967f9fe996d692dc518ddac58fc3acc74481189fcd7016a3aa8"
+  }
+}
