@@ -157,6 +157,17 @@ nav{display:none}.mobile-menu{display:block}
 .people-list .role{margin:4px 0 12px;color:#4A606E}
 .people-list p{margin:0}
 
+/* FAQ page: a visitor asks, the hosts answer */
+.chat{display:grid;gap:44px}
+.ask,.reply{display:flex;align-items:flex-end;gap:12px}
+.ask img,.reply img{width:52px;height:52px;flex:none}
+.ask h3{margin:0;padding:14px 22px;background:var(--orange);color:var(--deep);border-radius:22px 22px 22px 4px;font-size:clamp(21px,1.7vw,25px)}
+.reply{justify-content:flex-end;margin-top:14px}
+.duo .reply p{margin:0;padding:18px 22px;background:var(--soft);border-radius:22px 22px 4px 22px;max-width:33em}
+.duo.tint .reply p{background:#fff}
+.reply b{display:block;margin-bottom:4px}
+@media(max-width:620px){.ask{margin-right:20px}.reply{margin-left:20px}.ask img,.reply img{width:40px;height:40px}.ask,.reply{gap:8px}}
+
 /* Prices, refunds, questions */
 .prices{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,56px)}
 .prices p{margin:0}
