@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "capturedAt": "2026-12-27T02:06:23.406Z",
+  "capturedAt": "2026-12-27T06:50:23.473Z",
   "reviewStatus": "needs-review",
-  "gitCommit": "41644955091f7562acc13ccad815d5a41cf23668",
+  "gitCommit": "0750e19dc65a1e4bb050983aac41fdf3da5f0a0d",
   "viewports": [
     360,
     768,
@@ -13,7 +13,7 @@
     "assets/event.css": "acc7bc07582fa5d969790884be0668b4d5ba29ed467eb515760a6d13edcaf305",
     "assets/farmtocups-transparent.png": "ec32fc04e9333f6dfd5f09f8ed340df9c8e832e2f030173cb4bfcee0de939adb",
     "assets/ganga-morning.svg": "66c975b5b351d13eac8a59c0da07583342ee15722bc36795b9b3ef79d8145540",
-    "assets/home.css": "42b94345ca6a401ebbe81fb1ffe4a8a6e2f7d2c474cc5821ee905870e862ff4b",
+    "assets/home.css": "9c039ed909772b2a8129729229686aceedefc391df752731bb7564b382061a37",
     "assets/i-know-a-spot-transparent.png": "59736ed1be8ce72bee655b8b38d07ceed277b3cba8ea74bec0581706838e344e",
     "assets/org.css": "f08154c1bdbff62860d705bdf111ad22a940d9907f1d5e251149ec80f8cc3130",
     "assets/pause-play-court.svg": "66407648eba1cec9a076e97ba6c1cabd063d488e36e013cef4f4e41ceb44ce15",
@@ -27,7 +27,7 @@
     "experience-template.html": "47c4e5b527c98a36f7f388ac494401de1815f93f0e7eed4493a1cb64d0d547c3",
     "experiences.html": "182e332e6a0387b50e6eff01652bd3bb3267fbed546d04338659697092011932",
     "faq.html": "ea87f6231c33caf59adf2c7bd2391f628d6a7bedef385142a13b7f40c3c4517e",
-    "index.html": "65d795f53fc2a20d306ae3fb28997f8078c887b885782f879c0e91e5699020a7",
+    "index.html": "c49f12d62b2c68e6ff558f3bda8d7542b22a0cd5b0a2a6245a481bb64741a43c",
     "scripts/build.mjs": "2e81256c46f13a61edf665fa9ac752a1ccce8bf24ac93e1a55f40385ccd7d292",
     "scripts/check.mjs": "1b291f0c2d551f55f342a7d20a501c041624d86b0d782934220624091fb6c9fe",
     "scripts/stories.mjs": "d3bd73650ea4745d270e676ab4a8548ee729050449bb4fc43f5b2b731883cf80",
@@ -40,7 +40,7 @@
     "src/pages/experience-template.html": "8a4635e078f0dd6319111d31b556e7c87f280d364b89dab66f91585dfb5f3a96",
     "src/pages/experiences.html": "ee82b97b480c6eadb93dae1245ef0ced7641d3c5fc896279a482c50d34cf33ba",
     "src/pages/faq.html": "2015ce6f23245e9bdf87e7f58390b582aa3737cb291f35935853056568126f06",
-    "src/pages/index.html": "16bad1dafeb37885967c5a24d78e9972b23fc25a4b7c6977fb139324889a529e",
+    "src/pages/index.html": "46f8866fd183074c7e7900a0afe76cd7c5dd846ac89b6af03a2a11b951a05219",
     "stories/manifest.json": "874a17132426bfce88f18ad652682fceb5aea00cfc88c61d9ab0a330d916c248"
   },
   "stories": [

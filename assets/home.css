@@ -119,3 +119,18 @@
  .home-partners>p { flex-basis:100%; margin:0; }
  .home-partners>div { flex:1; flex-direction:column; text-align:center; }
 }
+/* Invitation-led hero alternative: personal, small portraits and no event promotion. */
+.invitation-hero { display:grid; grid-template-columns:1.15fr 1fr; gap:clamp(32px,5vw,72px); align-items:center; padding:22px 0 74px; border-bottom:1px solid var(--line); }
+.invitation-copy h1 { font-size:clamp(56px,6vw,86px); line-height:1.04; font-weight:600; margin:0 0 28px; letter-spacing:-.035em; }
+.invitation-copy h1 em { letter-spacing:-.04em; }
+.invitation-copy>p { font-size:clamp(18px,1.5vw,21px); line-height:1.6; max-width:44ch; margin:0 0 30px; }
+.invitation-actions { display:flex; flex-wrap:wrap; gap:12px 24px; align-items:center; }
+.invitation-actions .button { padding:16px 24px; }
+.invitation-portraits { display:grid; grid-template-columns:1fr 1fr; gap:16px 22px; max-width:480px; justify-self:end; }
+.invitation-portraits figure { margin:0; min-width:0; }
+.invitation-portraits img { display:block; width:100%; aspect-ratio:3/4; object-fit:cover; }
+.invitation-portraits figcaption { font:italic 20px/1.4 var(--serif); margin-top:10px; }
+.portrait-seema { padding-top:74px; }
+.invitation-portraits>p { grid-column:1/-1; font-size:14px; line-height:1.55; margin:4px 0 0; padding-top:18px; border-top:1px solid var(--line); max-width:34ch; }
+@media(max-width:900px) { .invitation-hero { grid-template-columns:1fr 1fr; gap:32px; } .invitation-copy h1 { font-size:58px; } .invitation-actions { display:block; } .invitation-actions .home-link { margin-top:12px; } .portrait-seema { padding-top:48px; } }
+@media(max-width:620px) { .invitation-hero { grid-template-columns:1fr; padding:0 0 40px; gap:38px; } .invitation-copy h1 { font-size:clamp(44px,11.8vw,64px); margin-bottom:22px; } .invitation-copy>p { font-size:18px; margin-bottom:24px; } .invitation-portraits { justify-self:start; width:min(100%,390px); gap:16px; } .invitation-portraits img { aspect-ratio:4/5; } .portrait-seema { padding-top:32px; } }
