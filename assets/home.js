@@ -1,4 +1,4 @@
-// Runs the homepage deck: pins each card, sinks it back as the next one covers it,
+// Runs the homepage deck: pins each card, tips it back as the next one covers it,
 // and moves the ten lights into place as each story card arrives.
 (() => {
   const deck = document.querySelector('.deck');
@@ -41,8 +41,10 @@
 
   // A card taller than the screen scrolls to its end before it pins.
   const stops = [...deck.querySelectorAll('.stop')];
+  const bar = document.querySelector('.topbar').offsetHeight; // the menu stays on top; cards pin just under it
+  const view = () => innerHeight - bar;
   const pin = () => cards.forEach((c, i) => {
-    c.style.setProperty('--pin', `${Math.min(0, innerHeight - c.offsetHeight)}px`);
+    c.style.setProperty('--pin', `${bar + Math.min(0, view() - c.offsetHeight)}px`);
     stops[i].style.setProperty('--h', `${c.offsetHeight}px`);
   });
   const sizes = new ResizeObserver(pin);
@@ -55,7 +57,7 @@
     waiting = false;
     const tops = cards.map(c => c.offsetTop - scrollY);
     cards.slice(0, -1).forEach((c, i) => {
-      const covered = Math.min(1, Math.max(0, 1 - tops[i + 1] / innerHeight));
+      const covered = Math.min(1, Math.max(0, 1 - (tops[i + 1] - bar) / view()));
       c.style.setProperty('--covered', covered.toFixed(3));
     });
   };
@@ -67,12 +69,12 @@
   // One wheel or trackpad gesture, or one key press, moves one card. Touch gets the same from scroll snapping in CSS.
   if (!calm) {
     const root = document.documentElement;
-    const top = i => stops[i].offsetTop;
-    const end = i => top(i) + Math.max(0, cards[i].offsetHeight - innerHeight);
+    const top = i => stops[i].offsetTop - bar;
+    const end = i => top(i) + Math.max(0, cards[i].offsetHeight - view());
     let frame = 0, target = 0;
     const halt = () => { cancelAnimationFrame(frame); frame = 0; };
     const here = () => (frame ? target : scrollY);
-    const at = y => stops.reduce((found, s, i) => (y >= s.offsetTop - 2 ? i : found), 0);
+    const at = y => stops.reduce((found, s, i) => (y >= s.offsetTop - bar - 2 ? i : found), 0);
     const glide = (y, ms) => {
       halt();
       root.style.scrollSnapType = 'none';
@@ -102,7 +104,7 @@
     addEventListener('wheel', e => {
       if (e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY) || !e.deltaY) return;
       e.preventDefault();
-      const by = Math.abs(e.deltaY) * [1, 32, innerHeight][e.deltaMode], dir = Math.sign(e.deltaY), now = e.timeStamp;
+      const by = Math.abs(e.deltaY) * [1, 32, view()][e.deltaMode], dir = Math.sign(e.deltaY), now = e.timeStamp;
       // Momentum only fades, so a pause, a turn or a fresh push means a new gesture.
       const fresh = now - last > 160 || dir !== way || (now - began > 700 && by > 20 && by > size * 1.8) || (now - began > 900 && by >= 100 && by >= size);
       last = now; size = by; way = dir;
@@ -115,7 +117,7 @@
       const dir = { ArrowDown: 1, PageDown: 1, ArrowUp: -1, PageUp: -1, ' ': e.shiftKey ? -1 : 1 }[e.key];
       if (!dir) return;
       e.preventDefault();
-      if (!e.repeat && !inside(dir, innerHeight * 0.8)) next(dir);
+      if (!e.repeat && !inside(dir, view() * 0.8)) next(dir);
     });
     addEventListener('pointerdown', halt);
     addEventListener('touchstart', () => { halt(); root.style.scrollSnapType = ''; }, { passive: true });
@@ -130,7 +132,7 @@
     const next = cards[i + 1];
     if (i < 0 || !next || !e.target.matches(':focus-visible')) return;
     if (next.getBoundingClientRect().top < e.target.getBoundingClientRect().bottom) {
-      scrollTo(0, stops[i].offsetTop + Math.max(0, cards[i].offsetHeight - innerHeight));
+      scrollTo(0, stops[i].offsetTop - bar + Math.max(0, cards[i].offsetHeight - view()));
     }
   });
 })();

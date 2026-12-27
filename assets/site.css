@@ -5,7 +5,9 @@
 
 :root{--ink:#073D60;--deep:#042A43;--paper:#FAF9F6;--soft:#E9EEF0;--line:#C8D2D8;--orange:#F46451;--gutter:clamp(22px,5.2vw,82px);--serif:Hedvig,Georgia,serif;--sans:Hanken,Arial,sans-serif}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+:root{--bar:64px;--view:calc(100vh - var(--bar))}
+@supports(height:100svh){:root{--view:calc(100svh - var(--bar))}}
+html{scroll-behavior:smooth;scroll-padding-top:var(--bar)}
 body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
 h1,h2,h3{font-family:var(--serif);font-weight:400}
@@ -29,7 +31,7 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--orange);outline-of
 .portraits .photo-s{margin-top:clamp(56px,8vw,128px)}
 
 /* Header sits on the scene */
-.topbar{display:flex;align-items:center;justify-content:space-between;padding-inline:var(--gutter);z-index:5;position:absolute;inset:0 0 auto;background:none;border:0;color:#fff;height:88px}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding-inline:var(--gutter);z-index:20;position:fixed;inset:0 0 auto;background:#021523;color:#fff;height:var(--bar)}
 .brand img{display:block;width:178px;height:auto}
 nav{display:flex;align-items:center;gap:clamp(20px,3vw,48px);font-size:16px}
 nav a{color:#fff;padding:12px 0}
@@ -37,7 +39,7 @@ nav a:hover{text-decoration:underline;text-underline-offset:6px}
 .mobile-menu{display:none;position:relative}
 .mobile-menu summary{list-style:none;cursor:pointer;font-size:16px;padding:14px 0 14px 14px}
 .mobile-menu summary::-webkit-details-marker{display:none}
-.mobile-menu-panel{position:absolute;right:0;top:50px;min-width:220px;background:var(--paper);padding:8px}
+.mobile-menu-panel{position:absolute;right:0;top:56px;border-radius:0 0 16px 16px;box-shadow:0 18px 50px #02152373;min-width:220px;background:var(--paper);padding:8px}
 .mobile-menu-panel a{display:block;padding:13px 12px;font-size:16px;color:var(--ink);border-bottom:1px solid var(--line)}
 .mobile-menu-panel a:last-child{border:0}
 
