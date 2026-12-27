@@ -3,57 +3,76 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Thoughtfully curated experiences for founders, freelancers and creators, from a day in the city to a weekend away. Curated end to end by Vasishta and Seema.">
+  <meta name="description" content="Beyond the Hustle takes founders, freelancers and creators out of the usual routine: wellness, food, play and good company, as one-day meetups and weekend retreats. Come alone. Leave with your people.">
   <title>Beyond the Hustle — Curated experiences for people building what’s next</title>
   <link rel="stylesheet" href="assets/org.css">
   <link rel="stylesheet" href="assets/home.css">
+  <link rel="preload" href="assets/fonts/hedvig-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <meta name="theme-color" content="#052C46">
 </head>
 <body class="home">
-  <!-- Organization home page -->
   <header class="topbar">
-    <a class="brand" href="#top" aria-label="Beyond the Hustle home"><img src="assets/wordmark.svg" alt="Beyond the Hustle"></a>
-    <nav aria-label="Main navigation"><a href="about.html">Our story</a><a href="experiences.html">Experiences</a><a href="#voices">Voices</a><a class="nav-cta" href="experiences.html">Explore dates</a></nav>
-    <details class="mobile-menu"><summary>Menu +</summary><div class="mobile-menu-panel"><a href="about.html">Our story</a><a href="experiences.html">Experiences</a><a href="#voices">Voices</a><a href="faq.html">FAQs</a></div></details>
+    <a class="brand" href="#top" aria-label="Beyond the Hustle home"><img src="assets/wordmark-light.svg" alt="Beyond the Hustle"></a>
+    <nav aria-label="Main navigation"><a href="about.html">Our story</a><a href="#experiences">Experiences</a><a href="#people">Hosts</a><a href="faq.html">FAQs</a></nav>
+    <details class="mobile-menu"><summary>Menu</summary><div class="mobile-menu-panel"><a href="about.html">Our story</a><a href="#experiences">Experiences</a><a href="#people">Hosts</a><a href="#voices">Voices</a><a href="faq.html">FAQs</a></div></details>
   </header>
   <main id="top">
-    <section class="invite">
-      <div class="invite-copy">
-        <h1><span>A little</span> <span class="step">out of</span> <span>the ordinary</span></h1>
-        <p>Thoughtfully curated experiences, from a day in the city to a weekend away, with people worth getting to know.</p>
-        <div class="invite-actions"><a class="home-button" href="#experiences">Explore experiences</a><a class="home-link" href="#people">Meet the people behind it</a></div>
+    <!-- One drawn scene sits behind the hero and the story. The coral light is the guest; the other nine are the group.
+         To use a photo in the hero later, see the note at the top of assets/home.css. -->
+    <div class="journey" data-phase="0">
+      <div class="scene" aria-hidden="true">
+        <div class="sky sky-dawn"></div><div class="sky sky-day"></div><div class="sky sky-night"></div><div class="sky sky-morning"></div>
+        <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" focusable="false">
+          <defs><radialGradient id="warm"><stop offset="0" stop-color="#F46451" stop-opacity=".6"/><stop offset="1" stop-color="#F46451" stop-opacity="0"/></radialGradient><radialGradient id="pale"><stop offset="0" stop-color="#FFF6EC" stop-opacity=".5"/><stop offset="1" stop-color="#FFF6EC" stop-opacity="0"/></radialGradient></defs>
+          <g class="stars" fill="#fff"><circle cx="503" cy="175" r="1"/><circle cx="1497" cy="222" r="2"/><circle cx="337" cy="66" r="1"/><circle cx="60" cy="225" r="1.5"/><circle cx="140" cy="133" r="1.5"/><circle cx="586" cy="108" r="1"/><circle cx="556" cy="129" r="1"/><circle cx="1332" cy="153" r="1.5"/><circle cx="416" cy="104" r="1.5"/><circle cx="613" cy="341" r="1.5"/><circle cx="197" cy="330" r="1.5"/><circle cx="1395" cy="218" r="1"/><circle cx="384" cy="146" r="2"/><circle cx="593" cy="65" r="1.5"/><circle cx="34" cy="169" r="1.5"/><circle cx="1061" cy="119" r="2"/><circle cx="887" cy="326" r="1.5"/><circle cx="902" cy="251" r="1"/><circle cx="497" cy="176" r="1.5"/><circle cx="108" cy="61" r="1"/><circle cx="967" cy="340" r="1.5"/><circle cx="1082" cy="293" r="2"/><circle cx="1455" cy="195" r="1"/><circle cx="1399" cy="120" r="1"/><circle cx="865" cy="123" r="2"/><circle cx="585" cy="114" r="1.5"/><circle cx="912" cy="321" r="1.5"/><circle cx="1319" cy="305" r="1"/><circle cx="682" cy="71" r="1"/><circle cx="1470" cy="137" r="1.5"/><circle cx="1212" cy="335" r="1"/><circle cx="270" cy="189" r="1"/><circle cx="615" cy="255" r="1"/><circle cx="107" cy="202" r="1"/><circle cx="605" cy="396" r="1.5"/><circle cx="57" cy="185" r="1.5"/><circle cx="678" cy="98" r="2"/><circle cx="1290" cy="368" r="1"/><circle cx="620" cy="336" r="1"/><circle cx="929" cy="169" r="1"/><circle cx="532" cy="215" r="1"/><circle cx="698" cy="313" r="1"/><circle cx="764" cy="42" r="2"/><circle cx="367" cy="206" r="1.5"/><circle cx="614" cy="312" r="1"/><circle cx="919" cy="126" r="2"/><circle cx="445" cy="78" r="1"/><circle cx="147" cy="48" r="1"/><circle cx="1239" cy="366" r="1"/><circle cx="1262" cy="40" r="2"/><circle cx="1213" cy="147" r="1.5"/><circle cx="92" cy="82" r="1.5"/><circle cx="858" cy="353" r="1"/><circle cx="998" cy="123" r="1"/><circle cx="918" cy="230" r="2"/><circle cx="95" cy="132" r="2"/><circle cx="928" cy="147" r="2"/><circle cx="461" cy="275" r="1"/><circle cx="84" cy="38" r="1.5"/><circle cx="538" cy="144" r="1"/><circle cx="494" cy="233" r="1.5"/><circle cx="310" cy="186" r="1"/><circle cx="664" cy="309" r="1"/><circle cx="1186" cy="226" r="1"/><circle cx="1032" cy="218" r="1"/><circle cx="900" cy="127" r="1"/><circle cx="709" cy="171" r="2"/><circle cx="1335" cy="181" r="2"/><circle cx="1101" cy="130" r="1.5"/><circle cx="713" cy="220" r="2"/></g>
+          <g class="sun"><circle r="210" fill="url(#warm)"/><circle r="58"/></g>
+          <path class="r1" d="M0 470C120 430 190 350 300 372C420 396 470 300 600 330C720 356 790 440 910 420C1010 404 1060 452 1150 448C1260 442 1330 330 1440 318C1510 310 1560 340 1600 330V700H0Z"/>
+          <path class="r2" d="M0 540C140 470 240 500 350 455C470 408 560 480 680 500C800 520 880 560 1000 556C1130 552 1220 500 1330 440C1430 386 1520 430 1600 410V720H0Z"/>
+          <path class="r3" d="M0 560C100 540 220 590 360 575C520 556 640 610 800 625C980 640 1120 622 1260 575C1390 532 1500 540 1600 505V740H0Z"/>
+          <path class="water" d="M0 640H1600V900H0Z"/>
+          <g class="ripples" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M1010 672H1190M1050 690H1130M960 712H1080M1130 706H1260M700 684H860M1320 690H1450M480 706H600"/></g>
+          <path class="bank" d="M0 830C240 800 420 790 640 760C860 730 1040 722 1240 728C1400 733 1510 748 1600 742V900H0Z"/>
+          <g class="fire"><ellipse cx="1100" cy="800" rx="300" ry="170" fill="url(#warm)"/><path d="M1100 752C1122 782 1126 798 1119 812C1113 824 1087 824 1081 812C1076 800 1088 790 1087 776C1095 778 1100 766 1100 752Z" fill="#FFB49F"/></g>
+          <g class="links" fill="none" stroke="#fff" stroke-width="1.5" opacity="0"><path d="M1100 640L1010 560"/><path d="M1010 560L925 625"/><path d="M925 625L950 735"/><path d="M950 735L1040 790"/><path d="M1040 790L1130 745"/><path d="M1130 745L1215 800"/><path d="M1215 800L1285 700"/><path d="M1285 700L1235 590"/><path d="M1235 590L1140 530"/><path d="M1140 530L1100 640"/><path d="M1010 560L1215 800"/><path d="M950 735L1235 590"/><path d="M1100 640L1130 745"/><path d="M925 625L1285 700"/></g>
+          <g class="dot you"><circle r="34" fill="url(#warm)"/><circle r="7"/></g><g class="dot"><circle r="22" fill="url(#pale)"/><circle r="5.5"/></g><g class="dot"><circle r="22" fill="url(#pale)"/><circle r="5.5"/></g><g class="dot"><circle r="22" fill="url(#pale)"/><circle r="5.5"/></g><g class="dot"><circle r="22" fill="url(#pale)"/><circle r="5.5"/></g><g class="dot"><circle r="22" fill="url(#pale)"/><circle r="5.5"/></g><g class="dot"><circle r="22" fill="url(#pale)"/><circle r="5.5"/></g><g class="dot"><circle r="22" fill="url(#pale)"/><circle r="5.5"/></g><g class="dot"><circle r="22" fill="url(#pale)"/><circle r="5.5"/></g><g class="dot"><circle r="22" fill="url(#pale)"/><circle r="5.5"/></g>
+        </svg>
       </div>
-      <div class="invite-photos">
-        <figure class="photo-v"><img src="assets/vasishta-portrait.jpg" width="760" height="950" alt="Vasishta smiling in a white linen shirt"><figcaption>Vasishta</figcaption></figure>
-        <figure class="photo-s"><img src="assets/seema-portrait.jpg" width="760" height="950" alt="Seema smiling at an evening gathering under string lights"><figcaption>Seema</figcaption></figure>
-      </div>
-    </section>
-
-    <section class="home-section why" id="story">
-      <h2>A friendship and a “why not?”</h2>
-      <div class="why-body">
-        <p class="why-lead">We both love to travel. We both love creating experiences. So we thought: why not bring it together for the right people?</p>
-        <p>Beyond the Hustle is for founders, freelancers and creators who want a proper break and good company. Vasishta is a founder. Seema practises yoga, creates mandala art and makes content. We curate each experience together, from the first detail to the people you meet there.</p>
-        <a class="home-link" href="about.html">Read our story</a>
-      </div>
-    </section>
-
-    <section class="home-section care" id="care">
-      <h2>What we take care of</h2>
-      <ol class="care-list">
-        <li><h3>Before you join</h3><p>You see the format, dates, price and what’s included up front. If something isn’t clear, you can message Seema directly.</p></li>
-        <li><h3>While you’re there</h3><p>We plan the place, the activities and the food around the group. When an experience takes you out of the city, we arrange travel and the stay too.</p></li>
-        <li><h3>Once you’re home</h3><p>You leave with a small goodie and an invitation to a WhatsApp group with the people you met.</p></li>
-      </ol>
-    </section>
+      <section class="beat hero-beat">
+        <h1>Come alone.<br>Leave with your people.</h1>
+        <p>Wellness, food, play and good company, all in one place. We curate one-day meetups and weekend retreats for founders, freelancers and creators.</p>
+        <div class="invite-actions"><a class="home-button light" href="#experiences">See where we’re going</a><a class="home-link" href="#story">See what it’s like</a></div>
+      </section>
+      <section class="beat" id="story">
+        <h2>You turn up not knowing a soul</h2>
+        <p>It might be a court in Delhi or a riverbank in Rishikesh. For a day or a weekend, everything’s planned and you just have to be there.</p>
+      </section>
+      <section class="beat">
+        <h2>First, you slow down</h2>
+        <p>Yoga as the day starts. Sound healing. A quiet hour by the river. On our retreats, wellness is part of the plan, not an add-on.</p>
+      </section>
+      <section class="beat">
+        <h2>Then you play</h2>
+        <p>Pickleball in the city, outdoor games in the hills. It’s hard to stay a stranger once you’ve been on the same team.</p>
+      </section>
+      <section class="beat">
+        <h2>Everyone ends up around the food</h2>
+        <p>Sandwiches by the court. Tea you’ve brewed yourself. Dinner next to a bonfire.</p>
+      </section>
+      <section class="beat">
+        <h2>And that’s the networking done</h2>
+        <p>By the time work comes up, you already like each other. The WhatsApp group keeps it going once you’re home.</p>
+      </section>
+    </div>
 
     <section class="home-section explore" id="experiences">
-      <div class="explore-head"><h2>Two ways to step out</h2><p>Every experience has its own format. Here’s how the next two compare.</p></div>
+      <div class="explore-head"><h2>Take a day, or take the weekend</h2><p>One-day meetups in the city, and retreats of two or three days away from it. Here’s what’s next.</p></div>
       <div class="compare">
         <article>
           <img src="assets/pause-play-court.svg" alt="Illustration of a coral pickleball paddle on a blue court">
           <h3>Pause &amp; Play</h3>
           <p class="compare-intro">A day of pickleball and networking, with an investor joining in.</p>
           <dl>
+            <div><dt>Format</dt><dd>One-day meetup</dd></div>
             <div><dt>When</dt><dd>Saturday 16 January 2027, 11&nbsp;am onwards</dd></div>
             <div><dt>Where</dt><dd>New Delhi, venue to be announced</dd></div>
             <div><dt>Food</dt><dd>Sandwiches and drinks</dd></div>
@@ -67,6 +86,7 @@
           <h3>By the Ganga</h3>
           <p class="compare-intro">Two days of workshops, conversation and rest for a group of 10.</p>
           <dl>
+            <div><dt>Format</dt><dd>Two-day retreat</dd></div>
             <div><dt>When</dt><dd>20–21 February 2027, one night</dd></div>
             <div><dt>Where</dt><dd>Rishikesh, with group travel from Delhi NCR</dd></div>
             <div><dt>Food</dt><dd>All meals and high teas</dd></div>
@@ -79,11 +99,24 @@
       <p class="explore-more">More experiences are taking shape. <a href="experiences.html">See the full calendar</a></p>
     </section>
 
+    <section class="home-section care" id="care">
+      <h2>What we take care of</h2>
+      <ol class="care-list">
+        <li><h3>Before you join</h3><p>You see the format, dates, price and what’s included up front. If something isn’t clear, you can message Seema directly.</p></li>
+        <li><h3>While you’re there</h3><p>We plan the place, the activities and the food around the group. When an experience takes you out of the city, we arrange travel and the stay too.</p></li>
+        <li><h3>Once you’re home</h3><p>You leave with a small goodie and an invitation to a WhatsApp group with the people you met.</p></li>
+      </ol>
+    </section>
+
     <section class="home-section hosts" id="people">
-      <h2>Meet Vasishta and Seema</h2>
-      <div class="host-row">
-        <article><img src="assets/vasishta.jpg" loading="lazy" alt="Vasishta Chary"><h3>Vasishta Chary</h3><p>Vasishta has spent more than 15 years running businesses and has mentored over 30 startups. He is the founder of Farm to Cups, a luxury beverage house.</p></article>
-        <article><img src="assets/seema-full.jpg" loading="lazy" alt="Seema Lalwani at an evening venue"><h3>Seema Lalwani</h3><p>Seema is a yoga practitioner, mandala artist and content creator. She brings a creative eye to every experience and leads the content-creation workshops.</p></article>
+      <div class="hosts-copy">
+        <h2>It started with two friends and a “why not?”</h2>
+        <p>We both love to travel. We both love creating experiences. So we thought: why not bring it together for the right people?</p>
+        <a class="home-link" href="about.html">Read our story</a>
+      </div>
+      <div class="invite-photos">
+        <figure><img src="assets/vasishta-portrait.jpg" width="760" height="950" loading="lazy" alt="Vasishta Chary smiling in a white linen shirt"><figcaption><b>Vasishta Chary</b>Founder of Farm to Cups. 15 years running businesses, over 30 startups mentored.</figcaption></figure>
+        <figure class="photo-s"><img src="assets/seema-portrait.jpg" width="760" height="950" loading="lazy" alt="Seema Lalwani smiling at an evening gathering under string lights"><figcaption><b>Seema Lalwani</b>Yoga practitioner, mandala artist and content creator.</figcaption></figure>
       </div>
       <div class="home-partners"><p>We work with</p><div><img src="assets/farmtocups-transparent.png" loading="lazy" alt="Farm to Cups"><span>Experience partner</span></div><div><img src="assets/i-know-a-spot-transparent.png" loading="lazy" alt="I Know a Spot"><span>Tour partner</span></div></div>
     </section>
@@ -98,10 +131,11 @@
     </section>
   </main>
   <footer class="footer home-footer" id="contact">
-    <h2>The experience ends. The group chat doesn’t.</h2>
-    <p>Everyone who comes is invited to stay in touch on WhatsApp. Want in, or have a question first?</p>
-    <div class="invite-actions"><a class="home-button" href="#experiences">Explore experiences</a><a class="home-link" href="https://wa.me/918826134311" target="_blank" rel="noopener">WhatsApp Seema</a></div>
+    <h2>There’s a place for you in the group.</h2>
+    <p>Pick an experience, or ask Seema anything first.</p>
+    <div class="invite-actions"><a class="home-button" href="#experiences">See where we’re going</a><a class="home-link" href="https://wa.me/918826134311" target="_blank" rel="noopener">WhatsApp Seema</a></div>
     <div class="footer-meta"><a class="footer-wordmark" href="#top"><img src="assets/wordmark-ink.svg" alt="Beyond the Hustle"></a><a href="about.html">Our story</a><a href="faq.html">FAQs</a><span>Curated in Delhi NCR</span></div>
   </footer>
+  <script src="assets/home.js"></script>
 </body>
 </html>
