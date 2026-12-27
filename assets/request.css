@@ -23,7 +23,7 @@
 .pick b{display:block;font:400 26px/1.3 var(--serif)}
 .pick-date{display:block;font:400 clamp(40px,4.4vw,64px)/1.05 var(--serif);letter-spacing:-.035em;margin-bottom:10px}
 .pick-day{background:var(--orange);color:var(--deep)}
-.pick-retreat{background:linear-gradient(90deg,#052C46F2 30%,#052C4666),url(ganga-morning.svg) 80% 45%/cover;color:#fff}
+.pick-retreat{background:linear-gradient(90deg,#052C46F2 30%,#052C4666),url(ganga-morning.webp) 80% 45%/cover;color:#fff}
 .pick:has(:checked),.rooms label:has(:checked){outline:4px solid var(--ink);outline-offset:4px}
 .pick:has(:focus-visible),.rooms label:has(:focus-visible){outline:4px solid var(--orange);outline-offset:4px}
 #room-label{margin:0 0 8px}

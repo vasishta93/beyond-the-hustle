@@ -31,6 +31,12 @@
     move(beat, calm ? i + 1 : i);
   });
   move(beats[0], 0);
+  // Drop scenery a card never shows, so the browser has less to draw.
+  const unused = [
+    '.sky:not(.sky-dawn),.stars,.fire,.links', '.sky:not(.sky-morning),.stars,.fire,.links', '.sky:not(.sky-day),.stars,.fire,.links',
+    '.sky:not(.sky-night),.sun,.links', '.sky:not(.sky-night),.sun,.fire'
+  ];
+  beats.forEach((beat, i) => beat.querySelectorAll(unused[i]).forEach(el => el.remove()));
   const arrive = new IntersectionObserver(entries => entries.forEach(e => {
     if (!e.isIntersecting) return;
     e.target.classList.add('in');
@@ -51,14 +57,24 @@
   cards.forEach(c => sizes.observe(c));
   addEventListener('resize', pin);
   deck.classList.add('stacked');
+  // Fetch the pictures further down once the first screen is ready, so they are there before you reach them.
+  addEventListener('load', () => deck.querySelectorAll('img[loading=lazy]').forEach(i => { i.decoding = 'async'; i.loading = 'eager'; }));
 
+  // Only the card being covered changes from frame to frame; the rest are left alone.
+  const shades = cards.map(c => c.appendChild(Object.assign(document.createElement('i'), { className: 'shade' })));
+  const shown = cards.map(() => -1);
   let waiting = false;
   const sink = () => {
     waiting = false;
-    const tops = cards.map(c => c.offsetTop - scrollY);
-    cards.slice(0, -1).forEach((c, i) => {
-      const covered = Math.min(1, Math.max(0, 1 - (tops[i + 1] - bar) / view()));
-      c.style.setProperty('--covered', covered.toFixed(3));
+    const y = scrollY, h = view();
+    const starts = stops.map(s => s.offsetTop - bar);
+    cards.forEach((c, i) => {
+      const covered = i === cards.length - 1 ? 0 : Math.min(1, Math.max(0, 1 - (starts[i + 1] - y) / h));
+      if (covered === shown[i]) return;
+      shown[i] = covered;
+      c.style.transform = covered ? `perspective(1300px) scale(${1 - covered * 0.08}) rotateX(${covered * 12}deg)` : '';
+      c.style.opacity = covered === 1 ? 0 : ''; // fully hidden cards are not drawn, but stay reachable by keyboard
+      shades[i].style.opacity = covered * 0.45;
     });
   };
   if (!calm) {
