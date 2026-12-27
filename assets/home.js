@@ -33,8 +33,8 @@
   move(beats[0], 0);
   // Drop scenery a card never shows, so the browser has less to draw.
   const unused = [
-    '.sky:not(.sky-dawn),.stars,.fire,.links', '.sky:not(.sky-morning),.stars,.fire,.links', '.sky:not(.sky-day),.stars,.fire,.links',
-    '.sky:not(.sky-night),.sun,.links', '.sky:not(.sky-night),.sun,.fire'
+    '.sky:not(.sky-dawn),.stars,.table,.links', '.sky:not(.sky-morning),.stars,.table,.links', '.sky:not(.sky-day),.stars,.table,.links',
+    '.sky:not(.sky-night),.sun,.links', '.sky:not(.sky-night),.sun,.table'
   ];
   beats.forEach((beat, i) => beat.querySelectorAll(unused[i]).forEach(el => el.remove()));
   const arrive = new IntersectionObserver(entries => entries.forEach(e => {
