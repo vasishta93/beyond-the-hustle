@@ -59,10 +59,10 @@ test('each experience gets its own receipt', async () => {
   await post(day()); await post(ganga());
   emails = emails.filter(e => e.to[0] === 't@example.com');
   assert.equal(rows[0][16], 'Pause & Play, 16 January 2027');
-  assert.match(emails[0].text, /Pause & Play in New Delhi/);
+  assert.match(emails[0].text, /Pause & Play on Saturday 16 January in New Delhi/);
   assert.doesNotMatch(emails[0].text, /Ganga|Rishikesh|QR/);
-  assert.match(emails[1].text, /By the Ganga in Rishikesh/);
-  for (const email of emails) assert.match(email.text, /payment details on WhatsApp/);
+  assert.match(emails[1].text, /By the Ganga on 20–21 February in Rishikesh/);
+  for (const email of emails) assert.match(email.text, /WhatsApp you the payment details/);
   for (const email of emails) assert.equal(email.reply_to, 'hello@vasishtachary.com');
 });
 
@@ -111,4 +111,15 @@ test('the page and the server agree on experiences and phone numbers', async () 
   assert.deepEqual([...page.matchAll(/name="event" value="([^"]+)"/g)].map(m => m[1]).sort(), Object.keys(events).sort());
   const pattern = new RegExp(`^(?:${page.match(/id="phone"[^>]*pattern="([^"]+)"/)[1]})$`, 'v');
   for (const n of ['9876543210', '098765 43210', '91 98765 43210', '+91 98765-43210', '+44 (20) 7946 0958', '+1 415 555 0100', '12345678', '1234567890', '+0123456789', '98765']) assert.equal(pattern.test(n), Boolean(readPhone(n)), n);
+});
+
+test('receipts use a first name, but never a link typed as one', async () => {
+  await post({ ...day(), name: 'Asha Rao' });
+  await post({ ...ganga(), name: 'www.example.com win now' });
+  const [named, odd] = emails.filter(e => e.to[0] === 't@example.com');
+  assert.equal(named.subject, 'Asha, we’ve got your Pause & Play request');
+  assert.match(named.text, /^Hi Asha,/);
+  assert.equal(odd.subject, 'We’ve got your By the Ganga request');
+  assert.match(odd.text, /^Hi there,/);
+  assert.doesNotMatch(odd.text, /example\.com/);
 });

@@ -39,12 +39,20 @@ async function sendEmail(kind, requestId, email) {
 // Alerts go here, and so do replies to a receipt.
 const hostsAddress = 'hello@vasishtachary.com';
 
-const sendReceipt = record => sendEmail('receipt', record.requestId, {
-  to: [record.email],
-  reply_to: hostsAddress,
-  subject: 'We’ve got your request',
-  text: `Hi there,\n\n${events[record.event].receipt}\n\nIf you have a question, message Seema on WhatsApp: https://wa.me/918826134311\n\nWarmly,\nSeema and Vasishta\nBeyond the Hustle`
-});
+// Only a plain word is used as a first name, so nobody can put a link or a message in an email we send.
+const firstName = name => name.trim().split(/\s+/)[0].match(/^[\p{L}\p{M}'’-]{2,30}$/u)?.[0];
+
+function sendReceipt(record) {
+  const event = events[record.event];
+  const first = firstName(record.name);
+  const got = `e’ve got your ${event.name.split(',')[0]} request`;
+  return sendEmail('receipt', record.requestId, {
+    to: [record.email],
+    reply_to: hostsAddress,
+    subject: first ? `${first}, w${got}` : `W${got}`,
+    text: `Hi ${first || 'there'},\n\n${event.receipt}\n\nAny questions? Just reply to this email, or message Seema on WhatsApp: https://wa.me/918826134311\n\nSee you soon, we hope.\nVasishta and Seema\nBeyond the Hustle`
+  });
+}
 
 // Tells the hosts someone is waiting.
 function sendAlert(record) {
