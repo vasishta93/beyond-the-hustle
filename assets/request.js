@@ -8,7 +8,7 @@
       after: 'If you’re selected, we’ll send you the payment details on WhatsApp. Your spot is confirmed once we’ve received your payment and sent you a confirmation.'
     },
     'by-the-ganga': {
-      date: '20–21 February', line: 'By the Ganga, Rishikesh. From ₹12,000 per person.', name: 'By the Ganga, 20–21 February 2027',
+      date: '6–7 February', line: 'By the Ganga, Rishikesh. From ₹12,000 per person.', name: 'By the Ganga, 6–7 February 2027',
       title: 'A little about your weekend', city: 'Where are you travelling from?',
       consent: 'I understand this is a request, not a confirmed booking. My spot is held only after the hosts select me and my payment is received.',
       after: 'If you’re selected, we’ll send you the payment details on WhatsApp within 24 hours. Your spot is confirmed once we’ve received your payment and sent you a confirmation.'

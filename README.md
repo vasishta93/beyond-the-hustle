@@ -7,7 +7,7 @@ A responsive, static website for Beyond the Hustle, an organization curating exp
 - `index.html` — organization homepage, hosts, partner logos, testimonials and featured experience
 - `experiences.html` — upcoming experience calendar
 - `experience-pause-play.html` — Pause & Play in New Delhi, 16 January 2027
-- `experience-rishikesh.html` — Beyond the Hustle by the Ganga, 20–21 February 2027
+- `experience-rishikesh.html` — Beyond the Hustle by the Ganga, 6–7 February 2027
 - `about.html` — the story, approach and hosts
 - `request.html` — request form for every experience, sent to `api/apply.js`
 - `faq.html` — organization-wide FAQs

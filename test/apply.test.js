@@ -52,7 +52,7 @@ test('saves a retreat request in the sheet’s column order', async () => {
   const [row] = rows;
   assert.equal(row.length, 18);
   assert.deepEqual([row[1], row[2], row[4], row[5], row[6]], ['Website', body.requestId, 'Test Person', 't@example.com', '+919876543210']);
-  assert.deepEqual(row.slice(8), ['Designer', 'Delhi', 'Meet people', '', 'shared', 'Seema', 'Yes', '', 'By the Ganga, 20–21 February 2027', 'No nuts']);
+  assert.deepEqual(row.slice(8), ['Designer', 'Delhi', 'Meet people', '', 'shared', 'Seema', 'Yes', '', 'By the Ganga, 6–7 February 2027', 'No nuts']);
 });
 
 test('each experience gets its own receipt', async () => {
@@ -61,7 +61,7 @@ test('each experience gets its own receipt', async () => {
   assert.equal(rows[0][16], 'Pause & Play, 16 January 2027');
   assert.match(emails[0].text, /Pause & Play on Saturday 16 January in New Delhi/);
   assert.doesNotMatch(emails[0].text, /Ganga|Rishikesh|QR/);
-  assert.match(emails[1].text, /By the Ganga on 20–21 February in Rishikesh/);
+  assert.match(emails[1].text, /By the Ganga on 6–7 February in Rishikesh/);
   for (const email of emails) assert.match(email.text, /WhatsApp you the payment details/);
   for (const email of emails) assert.equal(email.reply_to, 'hello@vasishtachary.com');
 });
