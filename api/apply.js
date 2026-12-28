@@ -36,14 +36,17 @@ async function sendEmail(kind, requestId, email) {
   }
 }
 
+// Alerts go here, and so do replies to a receipt.
+const hostsAddress = 'hello@vasishtachary.com';
+
 const sendReceipt = record => sendEmail('receipt', record.requestId, {
   to: [record.email],
+  reply_to: hostsAddress,
   subject: 'We’ve got your request',
   text: `Hi there,\n\n${events[record.event].receipt}\n\nIf you have a question, message Seema on WhatsApp: https://wa.me/918826134311\n\nWarmly,\nSeema and Vasishta\nBeyond the Hustle`
 });
 
 // Tells the hosts someone is waiting.
-const alertAddress = 'hello@vasishtachary.com';
 function sendAlert(record) {
   const event = events[record.event];
   const lines = [
@@ -60,7 +63,7 @@ function sendAlert(record) {
     record.heard && `Heard from: ${record.heard}`
   ].filter(Boolean);
   return sendEmail('alert', record.requestId, {
-    to: [alertAddress],
+    to: [hostsAddress],
     reply_to: record.email,
     subject: `New request for ${event.name.split(',')[0]}: ${record.name.replace(/\s+/g, ' ')}`,
     text: `${lines.join('\n')}\n\nThis is saved in the applications sheet. They’re expecting the next step from you on WhatsApp.`
